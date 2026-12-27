@@ -46,7 +46,7 @@ export const useQAStore = create<QAStore>((set, get) => {
     activeTab: 'search',
     category: null,
     calcOpen: false,
-    sortBy: 'likes',
+    sortBy: 'recommended',
     scroll: { y: 0 },
     searchQuery: '',
     searchResults: [],
@@ -125,9 +125,9 @@ export const useQAStore = create<QAStore>((set, get) => {
       navigation.back({ ...tabRoot('browse'), category })
     },
 
-    incrementLike: (id) => {
-      const { likesMap } = get()
-      const next = { ...likesMap, [id]: (likesMap[id] ?? 0) + 1 }
+    toggleHelpful: (id) => {
+      const { [id]: count = 0, ...others } = get().likesMap
+      const next = count > 0 ? others : { ...others, [id]: 1 }
       saveJSON('likes', next)
       set({ likesMap: next })
     },

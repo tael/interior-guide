@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { AnswerBody } from '../components/qa/AnswerBody'
 import { QACard } from '../components/qa/QACard'
+import { QALeadCard } from '../components/qa/QALeadCard'
 
 const meta: Meta<typeof QACard> = {
   title: 'Components/QACard',
@@ -23,7 +25,20 @@ const sampleItem = {
 }
 
 export const Default: Story = { args: { item: sampleItem } }
-export const WithRank: Story = { args: { item: sampleItem, rank: 1 } }
+export const Lead: Story = {
+  args: { item: sampleItem },
+  render: ({ item }) => <QALeadCard item={item} />,
+}
+export const Answer: Story = {
+  args: {
+    item: {
+      ...sampleItem,
+      answer:
+        '순서: ① 가구와 바닥 보호. ② 기존 벽지 제거 - 물을 뿌려 불린다. ③ 새 벽지 부착, 24시간 건조 필수. 재료비는 3만–8만원 수준입니다.',
+    },
+  },
+  render: ({ item }) => <AnswerBody answer={item.answer} />,
+}
 export const Compact: Story = { args: { item: sampleItem, compact: true } }
 export const UserAdded: Story = {
   args: { item: { ...sampleItem, isUserAdded: true, isFeatured: false } },
