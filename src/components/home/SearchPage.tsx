@@ -19,6 +19,7 @@ export function SearchPage() {
     searchQuery,
     searchResults,
     search,
+    saveRecentSearch,
     clearSearch,
     setActiveTab,
     setSelectedItem,
@@ -39,20 +40,31 @@ export function SearchPage() {
     }
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // 한글 조합을 확정하는 Enter 는 제출이 아니다
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.keyCode === 229) return
+    saveRecentSearch(searchQuery)
+  }
+
   return (
     <div>
       {/* 검색창 */}
       <div className="px-5 pb-3">
         <div className="relative">
-          <Search
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted"
-            strokeWidth={2.5}
-          />
+          <button
+            type="button"
+            onClick={() => saveRecentSearch(searchQuery)}
+            className="absolute left-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-lg"
+            aria-label="검색"
+          >
+            <Search className="w-5 h-5 text-ink-muted" strokeWidth={2.5} aria-hidden="true" />
+          </button>
           <input
             ref={inputRef}
             type="search"
             value={searchQuery}
             onChange={handleSearch}
+            onKeyDown={handleKeyDown}
             aria-label="집수리 질문 검색"
             placeholder="집수리 비용, 방법 검색해보세요"
             className="w-full pl-12 pr-4 py-3.5 bg-surface-alt rounded-xl text-[15px] outline-none focus:bg-white focus:ring-2 focus:ring-primary/40 transition-all placeholder-ink-muted"
@@ -82,7 +94,11 @@ export function SearchPage() {
               </p>
               <div className="flex flex-col gap-3">
                 {searchResults.map((item) => (
-                  <QACard key={item.id} item={item} />
+                  <QACard
+                    key={item.id}
+                    item={item}
+                    onOpen={() => saveRecentSearch(searchQuery)}
+                  />
                 ))}
               </div>
             </>

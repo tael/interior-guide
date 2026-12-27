@@ -11,6 +11,7 @@ export interface QAStore {
   setActiveTab: (tab: TabId) => void
   setSearchQuery: (query: string) => void
   search: (query: string) => void
+  saveRecentSearch: (query: string) => void
   clearSearch: () => void
   clearRecentSearches: () => void
   toggleFavorite: (id: string) => void
