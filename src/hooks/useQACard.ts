@@ -4,7 +4,7 @@ import { CATEGORIES } from '@/constants/categories'
 import { getCategoryImage } from '@/constants/categoryImages'
 import { useQAStore } from '@/stores/qaStore'
 import type { QAItem } from '@/types/qa'
-import { cardSummary, parseAnswer } from '@/utils/parseAnswer'
+import { cardSummary, itemCost, parseAnswer } from '@/utils/parseAnswer'
 
 /** 질문 카드들이 함께 쓰는 값과 동작 */
 export function useQACard(item: QAItem, onOpen?: () => void) {
@@ -18,8 +18,10 @@ export function useQACard(item: QAItem, onOpen?: () => void) {
   )
   const { summary, cost } = useMemo(() => {
     const parsed = parseAnswer(item.answer)
-    return { summary: cardSummary(parsed), cost: parsed.cost }
-  }, [item.answer])
+    const cost = itemCost(item, parsed)
+    // 비용을 숨긴 카드의 요약은 금액을 그대로 둔다
+    return { summary: cost ? cardSummary(parsed) : parsed.summary, cost }
+  }, [item])
 
   return {
     summary,

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import clsx from 'clsx'
 import { Bookmark, ChevronLeft, ChevronRight, Share2, ThumbsUp } from 'lucide-react'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
+import { CostLabel } from '@/components/common/CostLabel'
 import { Photo } from '@/components/common/Photo'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { AnswerBody } from '@/components/qa/AnswerBody'
@@ -12,18 +13,18 @@ import { SITE_NAME } from '@/constants/site'
 import { getLinkCards, RelatedLinks } from '@/features/links'
 import { useQAStore } from '@/stores/qaStore'
 import type { QAItem } from '@/types/qa'
-import { parseAnswer } from '@/utils/parseAnswer'
+import { itemCost, parseAnswer } from '@/utils/parseAnswer'
 import { getItemsByCategory, sortByRecommended } from '@/utils/search'
 
 const RELATED_COUNT = 3
 
 function RelatedRow({ item, onOpen }: { item: QAItem; onOpen: () => void }) {
-  const { cost } = parseAnswer(item.answer)
+  const cost = itemCost(item, parseAnswer(item.answer))
   return (
     <button onClick={onOpen} className="w-full flex items-center gap-3 min-h-14 py-2.5 text-left active:text-primary">
       <span className="flex-1 min-w-0">
         <span className="block text-[15px] font-medium break-keep">{item.question}</span>
-        {cost && <span className="block text-[14px] font-bold text-primary">{cost.value}</span>}
+        {cost && <CostLabel cost={cost} size="sm" />}
       </span>
       <ChevronRight className="w-5 h-5 shrink-0 text-ink-muted" aria-hidden="true" />
     </button>
@@ -117,7 +118,7 @@ export function QADetail() {
       {/* 1024px 부터 본문 옆 열에 자료와 관련 질문을 둔다. 옆 열이 길어 남는 높이는 둘째 줄(1fr)이 받는다 */}
       <div className="px-4 pt-4 grid grid-cols-1 gap-7 md:w-full md:max-w-[720px] md:mx-auto md:px-0 md:pt-8 lg:max-w-none lg:grid-cols-[minmax(0,720px)_minmax(280px,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <div className="grid grid-cols-1 gap-7">
-          <AnswerBody answer={item.answer} />
+          <AnswerBody answer={item.answer} costLabel={item.costLabel} />
 
           <div className="flex gap-2">
             <button onClick={() => toggleHelpful(item.id)} aria-pressed={isHelpful} className={actionClass(isHelpful)}>

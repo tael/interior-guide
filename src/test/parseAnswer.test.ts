@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
 import { tokenize } from '@/utils/emphasis'
-import { blocksAfterSummary, cardSummary, parseAnswer, type AnswerBlock } from '@/utils/parseAnswer'
+import { blocksAfterSummary, cardSummary, itemCost, parseAnswer,type AnswerBlock } from '@/utils/parseAnswer'
 
 const compact = (text: string) => text.replace(/\s/g, '')
 const join = (blocks: AnswerBlock[]) =>
@@ -29,14 +29,20 @@ describe('parseAnswer', () => {
     expect(tokenize(answer).map((t) => t.text).join('')).toBe(answer)
   })
 
-  it('대표 비용은 조건과 함께 뽑고, 금액이 없으면 비운다', () => {
+  it('대표 비용은 총액을 먼저 뽑고, 금액이 없으면 비운다', () => {
     expect(answerOf('bat-001').cost?.value).toBe('250만–600만원')
-    expect(answerOf('win-001').cost).toEqual({
-      value: '800만–1,800만원',
-      condition: '30평대 아파트 전체 샤시 교체 시',
-    })
-    expect(answerOf('flo-001').cost).toEqual({ value: '4만–9만원', condition: '강화마루 평당' })
+    expect(answerOf('win-001').cost?.value).toBe('800만–1,800만원')
+    expect(answerOf('flo-001').cost?.value).toBe('4만–9만원')
     expect(answerOf('dem-001').cost).toBeNull()
+  })
+
+  it('비용을 묻는 질문에는 금액과 costLabel 이 있고, costLabel 이 없으면 비용을 보이지 않는다', () => {
+    for (const item of KNOWLEDGE_BASE) {
+      const cost = itemCost(item, parseAnswer(item.answer))
+      // 비용을 보여야 하는데 costLabel 이나 금액이 빠진 질문을 잡는다
+      if (item.question.includes('비용') || item.costLabel) expect(cost?.condition, item.id).toBeTruthy()
+      else expect(cost, item.id).toBeNull()
+    }
   })
 
   it('카드 요약은 크게 보인 비용을 되풀이하지 않는다', () => {

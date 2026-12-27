@@ -1,7 +1,9 @@
+import type { QAItem } from '@/types/qa'
+
 export interface AnswerCost {
   /** 원문에 적힌 금액 그대로. 예: 200만–350만원 */
   value: string
-  /** 금액 바로 앞에 적힌 조건. 예: 폭 1m 기준 */
+  /** 금액의 기준과 단위. 질문 데이터의 costLabel */
   condition: string
 }
 
@@ -16,7 +18,7 @@ export type AnswerBlock =
 
 export interface ParsedAnswer {
   summary: string
-  cost: AnswerCost | null
+  cost: Pick<AnswerCost, 'value'> | null
   /** 원문 순서 그대로. 모두 이으면 공백을 뺀 원문과 같다 */
   blocks: AnswerBlock[]
 }
@@ -36,7 +38,6 @@ const LABEL = /^([^.,:]{1,30}):(?=\s|$)/
 const SENTENCES_PER_PARAGRAPH = 2
 const SUMMARY_LENGTH = 60
 const SHORT_SUMMARY = 10
-const SHORT_CONDITION = 5
 
 function isInsideParens(before: string, after: string): boolean {
   return before.lastIndexOf('(') > before.lastIndexOf(')') && after.includes(')')
@@ -129,34 +130,10 @@ function summarize(blocks: AnswerBlock[]): string {
   return summary
 }
 
-function lastClause(text: string): string {
-  return text.split(/,\s(?![^(]*\))/).at(-1) ?? ''
-}
-
-function describeCondition(sentence: string, before: string): string {
-  const subject = /^(.{1,24}?)(?:[은는](?=\s)|:\s|\s[—-]\s)/.exec(sentence)?.[1] ?? ''
-  const open = before.lastIndexOf('(')
-  let condition: string
-
-  if (open > before.lastIndexOf(')')) {
-    const inner = lastClause(before.slice(open + 1)).trim()
-    const outer = lastClause(before.slice(0, open))
-    condition = !inner ? outer : subject ? `${subject} ${inner}` : `${outer}(${inner})`
-  } else {
-    const clause = lastClause(before).trim()
-    condition = clause.length < SHORT_CONDITION && subject !== clause ? `${subject} ${clause}` : clause
-  }
-  return condition
-    .replace(/^[\s),.·]+|^비용:\s/, '')
-    .trim()
-    .replace(/(?:\s(?:약|총)|[은는:])$/, '')
-    .trim()
-}
-
 /** 총액이나 전체 공사 금액이 있으면 그것을, 없으면 처음 나온 금액을 고른다 */
-function findCost(blocks: AnswerBlock[]): AnswerCost | null {
+function findCost(blocks: AnswerBlock[]): ParsedAnswer['cost'] {
   const texts = blocks.flatMap((b) => (b.type === 'steps' ? b.items.map((i) => i.text) : [b.text]))
-  let first: AnswerCost | null = null
+  let first: ParsedAnswer['cost'] = null
 
   for (const sentence of texts.flatMap(splitSentences)) {
     let previousEnd = 0
@@ -165,7 +142,7 @@ function findCost(blocks: AnswerBlock[]): AnswerCost | null {
       previousEnd = match.index + match[0].length
       const isTotal = /(?:^|\s)(?:총|전체)\s/.test(before)
       if (first && !isTotal) continue
-      const cost = { value: match[0], condition: describeCondition(sentence, before) }
+      const cost = { value: match[0] }
       if (isTotal) return cost
       first = cost
     }
@@ -178,8 +155,16 @@ export function parseAnswer(answer: string): ParsedAnswer {
   return { summary: summarize(blocks), cost: findCost(blocks), blocks }
 }
 
+/** 화면에 크게 보일 비용. 기준과 단위(costLabel)가 없는 질문은 보이지 않는다 */
+export function itemCost(
+  { costLabel }: Pick<QAItem, 'costLabel'>,
+  { cost }: ParsedAnswer,
+): AnswerCost | null {
+  return cost && costLabel ? { value: cost.value, condition: costLabel } : null
+}
+
 /** 카드에는 비용이 따로 크게 보이므로, 요약이 그 금액을 되풀이하면 이어지는 내용을 쓴다 */
-export function cardSummary(parsed: ParsedAnswer): string {
+export function cardSummary(parsed: Pick<ParsedAnswer, 'summary' | 'blocks' | 'cost'>): string {
   const { summary, cost } = parsed
   if (!cost || !summary.includes(cost.value)) return summary
   const next = summarize(blocksAfterSummary(parsed))
