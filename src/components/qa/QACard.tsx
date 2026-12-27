@@ -27,7 +27,7 @@ export function QACard({ item, compact = false, onOpen }: Props) {
     <article
       data-qa-id={item.id}
       onClick={open}
-      className="bg-white rounded-xl border border-line p-4 cursor-pointer active:bg-surface-alt transition-colors md:p-0 md:pb-4 md:overflow-hidden"
+      className="relative bg-white rounded-xl border border-line p-4 cursor-pointer active:bg-surface-alt transition-colors md:p-0 md:pb-4 md:overflow-hidden"
     >
       <div className="flex gap-3 md:flex-col">
         <div className="w-[92px] h-[92px] shrink-0 rounded-lg overflow-hidden bg-surface-alt md:w-full md:h-40 md:rounded-none">
@@ -39,8 +39,8 @@ export function QACard({ item, compact = false, onOpen }: Props) {
             <FavoriteButton active={isFavorite} onToggle={toggleFavorite} className="-mr-3" />
           </div>
           <h3 className="type-h2 text-ink">
-            {/* 누르면 article 의 onClick 으로 이어진다 */}
-            <button type="button" className="text-left break-keep">
+            {/* 누르면 article 의 onClick 으로 이어진다. 누르는 영역은 카드 전체로 넓힌다 */}
+            <button type="button" className="text-left break-keep after:absolute after:inset-0">
               {highlight(item.question, searchQuery)}
             </button>
           </h3>

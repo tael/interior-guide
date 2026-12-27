@@ -12,7 +12,7 @@ export function QALeadCard({ item }: { item: QAItem }) {
     <article
       data-qa-id={item.id}
       onClick={open}
-      className="bg-white rounded-xl border border-line overflow-hidden cursor-pointer active:bg-surface-alt transition-colors md:col-span-2 lg:row-span-2 lg:flex lg:flex-col"
+      className="relative bg-white rounded-xl border border-line overflow-hidden cursor-pointer active:bg-surface-alt transition-colors md:col-span-2 lg:row-span-2 lg:flex lg:flex-col"
     >
       <div className="relative aspect-[16/9] bg-surface-alt md:aspect-[2/1] lg:aspect-auto lg:min-h-[340px] lg:flex-1">
         <Photo image={image} className="absolute inset-0" />
@@ -23,7 +23,7 @@ export function QALeadCard({ item }: { item: QAItem }) {
           <FavoriteButton active={isFavorite} onToggle={toggleFavorite} className="-mr-3" />
         </div>
         <h3 className="text-[20px] font-bold leading-[1.4] tracking-[-0.02em] text-ink md:text-[24px]">
-          <button type="button" className="text-left break-keep">
+          <button type="button" className="text-left break-keep after:absolute after:inset-0">
             {item.question}
           </button>
         </h3>

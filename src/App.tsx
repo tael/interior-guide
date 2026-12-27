@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect } from 'react'
+import { useFocusOnScreenChange } from '@/hooks/useFocusOnScreenChange'
 import { useQAStore } from '@/stores/qaStore'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import { ScrollToTop } from '@/components/common/ScrollToTop'
@@ -15,6 +16,8 @@ export default function App() {
   const { activeTab, selectedItem, tool, scroll, startNavigation } = useQAStore()
 
   useEffect(() => startNavigation(), [startNavigation])
+  // 첫 주소를 연 뒤의 화면을 기준으로 삼도록 startNavigation 다음에 부른다
+  useFocusOnScreenChange()
   // 최신 브라우저의 scrollTo 는 Promise 를 돌려주므로 effect 의 반환값으로 내보내지 않는다
   useLayoutEffect(() => {
     window.scrollTo(0, scroll.y)
