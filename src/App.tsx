@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect } from 'react'
 import { useQAStore } from '@/stores/qaStore'
 import { ErrorBoundary } from '@/components/common/ErrorBoundary'
 import { ScrollToTop } from '@/components/common/ScrollToTop'
@@ -11,7 +12,10 @@ import { FavoritesPage } from '@/components/favorites/FavoritesPage'
 import { QADetail } from '@/components/qa/QADetail'
 
 export default function App() {
-  const { activeTab, selectedItem } = useQAStore()
+  const { activeTab, selectedItem, scroll, startNavigation } = useQAStore()
+
+  useEffect(() => startNavigation(), [startNavigation])
+  useLayoutEffect(() => window.scrollTo(0, scroll.y), [scroll])
 
   const renderPage = () => {
     if (selectedItem) return <QADetail />

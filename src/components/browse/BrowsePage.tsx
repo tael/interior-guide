@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { CATEGORIES } from '@/constants/categories'
 import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
 import { useQAStore } from '@/stores/qaStore'
@@ -11,9 +10,8 @@ import { ChevronLeft } from 'lucide-react'
 import { getItemsByCategory } from '@/utils/search'
 
 export function BrowsePage() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
-  const [sortBy, setSortBy] = useState<'likes' | 'default'>('likes')
-  const { userQuestions } = useQAStore()
+  const { userQuestions, category: selectedCategory, openCategory, closeCategory, sortBy, setSortBy } =
+    useQAStore()
 
   const allItems = [...KNOWLEDGE_BASE, ...userQuestions]
 
@@ -28,7 +26,7 @@ export function BrowsePage() {
     return (
       <div className="px-4">
         <button
-          onClick={() => setSelectedCategory(null)}
+          onClick={closeCategory}
           className="flex items-center gap-1.5 text-sm text-ink-soft mb-4 active:opacity-70"
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" /> 카테고리 목록
@@ -78,7 +76,7 @@ export function BrowsePage() {
           return (
             <button
               key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => openCategory(cat.id)}
               className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm border border-line active:scale-[0.98] transition-transform text-left"
             >
               <div
