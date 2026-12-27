@@ -15,7 +15,12 @@ export function AddPage() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [submitted, setSubmitted] = useState(false)
 
-  const isValid = form.category && form.question.trim().length >= 5 && form.answer.trim().length >= 10
+  const missing = [
+    !form.category && '카테고리를 골라 주세요',
+    form.question.trim().length < 5 && '질문을 5자 이상 적어 주세요',
+    form.answer.trim().length < 10 && '답변을 10자 이상 적어 주세요',
+  ].filter((reason): reason is string => Boolean(reason))
+  const isValid = missing.length === 0
 
   const bind = (key: keyof typeof EMPTY_FORM) => ({
     value: form[key],
@@ -159,18 +164,30 @@ export function AddPage() {
             placeholder="링크 제목 (예: 도배 비용 블로그)"
             className="field mb-2"
           />
+          <label htmlFor="add-link-url" className="sr-only">
+            참고 링크 주소
+          </label>
           <input
+            id="add-link-url"
             type="url"
-            aria-label="참고 링크 주소"
             {...bind('linkUrl')}
             placeholder="https://..."
             className="field"
           />
         </div>
 
+        {!isValid && (
+          <ul id="add-missing" className="-mb-3 text-[14px] text-ink-soft">
+            {missing.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
+        )}
+
         <button
           type="submit"
           disabled={!isValid}
+          aria-describedby={isValid ? undefined : 'add-missing'}
           className="w-full min-h-[52px] rounded-xl bg-primary text-white text-[16px] font-bold active:bg-primary-strong disabled:bg-surface-alt disabled:text-ink-muted disabled:cursor-not-allowed"
         >
           질문 추가하기
