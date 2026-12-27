@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ArrowUp } from 'lucide-react'
 
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false)
@@ -14,10 +15,10 @@ export function ScrollToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-24 right-4 w-10 h-10 bg-[#03C75A] shadow-lg rounded-full flex items-center justify-center text-white z-40 active:scale-90 transition-transform"
+      className="fixed bottom-40 right-5 w-11 h-11 bg-primary shadow-lg rounded-full flex items-center justify-center text-white z-40 active:scale-90 transition-transform"
       aria-label="맨 위로"
     >
-      ↑
+      <ArrowUp className="w-5 h-5" aria-hidden="true" />
     </button>
   )
 }
