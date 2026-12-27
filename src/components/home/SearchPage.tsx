@@ -19,8 +19,9 @@ export function SearchPage() {
     searchQuery,
     searchResults,
     search,
+    typeSearch,
     saveRecentSearch,
-    clearSearch,
+    openCategory,
     setActiveTab,
     setSelectedItem,
     recentSearches,
@@ -33,11 +34,7 @@ export function SearchPage() {
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const q = e.target.value
-    if (q.trim()) {
-      search(q)
-    } else {
-      clearSearch()
-    }
+    typeSearch(q.trim() ? q : '')
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -72,7 +69,7 @@ export function SearchPage() {
           {searchQuery && (
             <button
               onClick={() => {
-                clearSearch()
+                typeSearch('')
                 inputRef.current?.focus()
               }}
               className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center"
@@ -160,17 +157,17 @@ export function SearchPage() {
               </button>
             </div>
             <div className="grid grid-cols-5 gap-2">
-              {CATEGORIES.slice(0, 5).map((cat) => {
+              {CATEGORIES.map((cat) => {
                 return (
                   <button
                     key={cat.id}
-                    onClick={() => setActiveTab('browse')}
+                    onClick={() => openCategory(cat.id)}
                     className="flex flex-col items-center gap-1.5 py-2 active:opacity-60 transition-opacity"
                   >
                     <div className="w-12 h-12 rounded-full bg-primary-soft flex items-center justify-center">
                       <CategoryIcon name={cat.iconName} className="w-6 h-6 text-primary" />
                     </div>
-                    <span className="text-[11px] text-ink-soft font-medium">{cat.name}</span>
+                    <span className="text-[11px] text-ink-soft font-medium text-center leading-tight break-keep">{cat.name}</span>
                   </button>
                 )
               })}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Calculator, ChevronDown } from 'lucide-react'
 import clsx from 'clsx'
 import { formatManwon } from '@/utils/money'
+import { useQAStore } from '@/stores/qaStore'
 
 interface WorkType {
   id: string
@@ -26,7 +27,8 @@ const MAX_AREA = 300
 const AREA_PATTERN = /^\d*(\.\d?)?$/
 
 export function CostCalc() {
-  const [open, setOpen] = useState(false)
+  const open = useQAStore((s) => s.calcOpen)
+  const setOpen = useQAStore((s) => s.setCalcOpen)
   const [area, setArea] = useState('')
   const [rejected, setRejected] = useState(false)
   const [workId, setWorkId] = useState(WORK_TYPES[0].id)
@@ -49,7 +51,7 @@ export function CostCalc() {
   return (
     <div className="mb-4">
       <button
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpen(!open)}
         aria-expanded={open}
         className="w-full flex items-center justify-between bg-primary-soft border border-line rounded-2xl px-4 py-3 text-sm text-primary font-medium"
       >

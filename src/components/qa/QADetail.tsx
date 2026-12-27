@@ -6,14 +6,8 @@ import clsx from 'clsx'
 import { ArrowRight, Bookmark, CirclePlay, ExternalLink, FileText, Lightbulb, Link2, Share2, ThumbsUp } from 'lucide-react'
 
 export function QADetail() {
-  const { selectedItem, favorites, toggleFavorite, deleteUserQuestion, setSelectedItem, setActiveTab, search, likesMap, incrementLike, userQuestions } =
+  const { selectedItem, favorites, toggleFavorite, deleteUserQuestion, setSelectedItem, search, likesMap, incrementLike, userQuestions } =
     useQAStore()
-
-  const handleTagClick = (tag: string) => {
-    setSelectedItem(null)
-    setActiveTab('search')
-    search(tag)
-  }
 
   if (!selectedItem) return null
 
@@ -109,7 +103,7 @@ export function QADetail() {
           {item.tags.map((tag) => (
             <button
               key={tag}
-              onClick={() => handleTagClick(tag)}
+              onClick={() => search(tag)}
               className="text-[12px] bg-surface-alt text-ink-soft px-3 py-1.5 rounded-full font-medium active:bg-primary-soft active:text-primary"
             >
               #{tag}
