@@ -6,6 +6,8 @@ import { getFeaturedItems } from '@/utils/search'
 import { useRef, useMemo } from 'react'
 import { Search, X, ChevronRight } from 'lucide-react'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
+import { GeneratedImage } from '@/components/common/GeneratedImage'
+import { HOME_HERO_IMAGE } from '@/constants/categoryImages'
 
 function getTodayTip() {
   const dayIndex = new Date().getDate() % KNOWLEDGE_BASE.length
@@ -105,6 +107,8 @@ export function SearchPage() {
       {/* 기본 화면 (검색어 없을 때) */}
       {!searchQuery && (
         <div>
+          <GeneratedImage image={HOME_HERO_IMAGE} loading="eager" className="px-5 mb-6" />
+
           {/* 최근 검색어 */}
           {recentSearches.length > 0 && (
             <section className="px-5 mb-8">
