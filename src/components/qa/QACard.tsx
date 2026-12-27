@@ -9,10 +9,11 @@ interface Props {
   item: QAItem
   compact?: boolean
   rank?: number
+  onOpen?: () => void
 }
 
 
-export function QACard({ item, compact = false, rank }: Props) {
+export function QACard({ item, compact = false, rank, onOpen }: Props) {
   const { favorites, toggleFavorite, setSelectedItem, likesMap, incrementLike, searchQuery } = useQAStore(
     useShallow((s) => ({
       favorites: s.favorites,
@@ -29,7 +30,10 @@ export function QACard({ item, compact = false, rank }: Props) {
   return (
     <article
       className="bg-white rounded-xl border border-line p-4 cursor-pointer active:bg-canvas transition-colors"
-      onClick={() => setSelectedItem(item)}
+      onClick={() => {
+        onOpen?.()
+        setSelectedItem(item)
+      }}
     >
       {/* Top row: 카테고리 + 뱃지들 + 즐겨찾기 */}
       <div className="flex items-center justify-between gap-2 mb-2.5">

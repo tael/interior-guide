@@ -4,8 +4,7 @@ import { loadJSON, saveJSON } from '@/utils/storage'
 import { searchItems } from '@/utils/search'
 import type { QAItem } from '@/types/qa'
 import type { QAStore } from '@/types/store'
-
-const MAX_RECENT = 8
+import { addRecentSearch, loadRecentSearches, storeRecentSearches } from '@/utils/recentSearch'
 
 export const useQAStore = create<QAStore>((set, get) => ({
   activeTab: 'search',
@@ -13,7 +12,7 @@ export const useQAStore = create<QAStore>((set, get) => ({
   searchResults: [],
   favorites: loadJSON<string[]>('favorites', []),
   userQuestions: loadJSON<QAItem[]>('userQuestions', []),
-  recentSearches: loadJSON<string[]>('recentSearches', []),
+  recentSearches: loadRecentSearches(),
   selectedItem: null,
   likesMap: loadJSON<Record<string, number>>('likes', {}),
 
@@ -23,21 +22,19 @@ export const useQAStore = create<QAStore>((set, get) => ({
 
   search: (query) => {
     const results = searchItems([...KNOWLEDGE_BASE, ...get().userQuestions], query)
-    const trimmed = query.trim()
-    if (trimmed) {
-      const prev = get().recentSearches.filter((r) => r !== trimmed)
-      const next = [trimmed, ...prev].slice(0, MAX_RECENT)
-      saveJSON('recentSearches', next)
-      set({ searchQuery: query, searchResults: results, recentSearches: next })
-    } else {
-      set({ searchQuery: query, searchResults: results })
-    }
+    set({ searchQuery: query, searchResults: results })
+  },
+
+  saveRecentSearch: (query) => {
+    const next = addRecentSearch(get().recentSearches, query)
+    storeRecentSearches(next)
+    set({ recentSearches: next })
   },
 
   clearSearch: () => set({ searchQuery: '', searchResults: [] }),
 
   clearRecentSearches: () => {
-    saveJSON('recentSearches', [])
+    storeRecentSearches([])
     set({ recentSearches: [] })
   },
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Calculator, ChevronDown } from 'lucide-react'
 import clsx from 'clsx'
+import { formatManwon } from '@/utils/money'
 
 interface WorkType {
   id: string
@@ -19,15 +20,31 @@ const WORK_TYPES: WorkType[] = [
   { id: 'paint', label: '도장 (페인트)', minPerPy: 4, maxPerPy: 10, unit: '만원/평' },
 ]
 
+const MIN_AREA = 1
+const MAX_AREA = 300
+// 숫자와 소수점만, 소수는 1자리까지
+const AREA_PATTERN = /^\d*(\.\d?)?$/
+
 export function CostCalc() {
   const [open, setOpen] = useState(false)
   const [area, setArea] = useState('')
+  const [rejected, setRejected] = useState(false)
   const [workId, setWorkId] = useState(WORK_TYPES[0].id)
 
   const work = WORK_TYPES.find((w) => w.id === workId)!
-  const py = parseFloat(area) || 0
-  const minCost = Math.round(py * work.minPerPy)
-  const maxCost = Math.round(py * work.maxPerPy)
+  const py = Number(area)
+  const valid = py >= MIN_AREA && py <= MAX_AREA
+  const notice = rejected
+    ? '숫자와 소수점만 입력할 수 있어요. 소수는 1자리까지예요'
+    : area !== '' && !valid
+      ? `${MIN_AREA}평에서 ${MAX_AREA}평 사이로 입력해 주세요`
+      : null
+
+  const handleArea = (value: string) => {
+    const accepted = AREA_PATTERN.test(value)
+    setRejected(!accepted)
+    if (accepted) setArea(value)
+  }
 
   return (
     <div className="mb-4">
@@ -68,22 +85,27 @@ export function CostCalc() {
             </label>
             <input
               id="calc-area"
-              type="number"
+              type="text"
               inputMode="decimal"
               value={area}
-              onChange={(e) => setArea(e.target.value)}
+              onChange={(e) => handleArea(e.target.value)}
+              aria-invalid={notice !== null}
+              aria-describedby={notice ? 'calc-area-notice' : undefined}
               placeholder="예: 25"
               className="w-full px-4 py-2.5 bg-canvas rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/30"
-              min="1"
-              max="200"
             />
+            {notice && (
+              <p id="calc-area-notice" role="alert" className="text-xs text-primary mt-1.5">
+                {notice}
+              </p>
+            )}
           </div>
 
-          {py > 0 ? (
+          {valid ? (
             <div className="bg-primary-soft rounded-xl p-3 text-center">
               <p className="text-xs text-ink-soft mb-1">{py}평 {work.label} 예상 비용</p>
               <p className="text-xl font-bold text-primary">
-                {minCost}만 – {maxCost}만원
+                {formatManwon(Math.round(py * work.minPerPy))} – {formatManwon(Math.round(py * work.maxPerPy))}
               </p>
               <p className="text-xs text-ink-muted mt-1">
                 자재·업체·지역에 따라 차이 있음. 반드시 견적 비교 권장.
