@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "questionId": "win-001",
+      "type": "site",
+      "title": "[중급] 알면 도움되는 창호 교체 팁",
+      "channel": "LX Z:IN",
+      "url": "https://www.lxzin.com/styling/style-guide/detail/2603",
+      "point": "창호 제조사가 정리한 창호 교체 팁",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "questionId": "wat-001",
+      "type": "site",
+      "title": "윗 층 누수로 가구에 곰팡이가 생겼다구요!",
+      "channel": "찾기쉬운 생활법령정보",
+      "url": "https://www.easylaw.go.kr/CSP/SolomonRetrieve.laf?trialNo=1865&topMenu=serviceUl6&sortType=READ",
+      "point": "위층 누수 피해를 세입자와 집주인 중 누구에게 청구하는지",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "questionId": "pai-001",
+      "type": "youtube",
+      "title": "셀프페인팅 시멘트 벽에 페인트 칠하기 7단계, 사무실 인테리어",
+      "channel": "홈인테리어 연구소",
+      "url": "https://www.youtube.com/watch?v=_12mLaqBLcM",
+      "point": "시멘트 벽에 페인트를 칠하는 7단계 순서",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "questionId": "dem-001",
+      "type": "site",
+      "title": "허가를 받거나 신고를 해야 하는 행위",
+      "channel": "찾기쉬운 생활법령정보",
+      "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1222/2-1-1-9/parsed/content.view.html",
+      "point": "비내력벽 철거 등 허가나 신고가 필요한 행위 구분",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "questionId": "dem-001",
+      "type": "site",
+      "title": "“베란다 외벽 철거는 공용부분 변경, 구분소유자도 소송 가능”",
+      "channel": "한국아파트신문",
+      "url": "https://www.hapt.co.kr/news/articleView.html?idxno=165018",
+      "point": "베란다 외벽 철거를 두고 다른 세대가 소송할 수 있다고 본 판례",
+      "checkedAt": "2026-12-27"
+    }
+  ]
+}
