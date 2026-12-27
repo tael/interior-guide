@@ -15,8 +15,8 @@ export const useQAStore = create<QAStore>((set, get) => {
   const allItems = () => [...KNOWLEDGE_BASE, ...get().userQuestions]
 
   const currentRoute = (): Route => {
-    const { activeTab, category, selectedItem, searchQuery, calcOpen } = get()
-    return { tab: activeTab, category, id: selectedItem?.id ?? null, query: searchQuery, calc: calcOpen }
+    const { activeTab, category, selectedItem, searchQuery, tool } = get()
+    return { tab: activeTab, category, id: selectedItem?.id ?? null, query: searchQuery, tool }
   }
 
   const navigation = createNavigation({
@@ -29,14 +29,14 @@ export const useQAStore = create<QAStore>((set, get) => {
       return route
     },
     current: currentRoute,
-    apply: ({ tab, category, id, query, calc }, scrollY) => {
+    apply: ({ tab, category, id, query, tool }, scrollY) => {
       set({
         activeTab: tab,
         category,
         selectedItem: allItems().find((i) => i.id === id) ?? null,
         searchQuery: query,
         searchResults: searchItems(allItems(), query),
-        calcOpen: calc,
+        tool,
         ...(scrollY === undefined ? {} : { scroll: { y: scrollY } }),
       })
     },
@@ -45,7 +45,7 @@ export const useQAStore = create<QAStore>((set, get) => {
   return {
     activeTab: 'search',
     category: null,
-    calcOpen: false,
+    tool: null,
     sortBy: 'recommended',
     scroll: { y: 0 },
     searchQuery: '',
@@ -64,10 +64,9 @@ export const useQAStore = create<QAStore>((set, get) => {
 
     closeCategory: () => navigation.up(tabRoot('browse')),
 
-    setCalcOpen: (open) => {
-      if (open) navigation.push({ ...tabRoot('browse'), calc: true })
-      else navigation.up(tabRoot('browse'))
-    },
+    openTool: (tool) => navigation.push({ ...tabRoot('browse'), tool }),
+
+    closeTool: () => navigation.up(tabRoot('browse')),
 
     setSortBy: (sortBy) => set({ sortBy }),
 

@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { ChevronLeft, FolderOpen } from 'lucide-react'
-import { CostCalc } from '@/components/browse/CostCalc'
+import { ToolCard } from '@/components/browse/ToolCard'
+import { ToolPage } from '@/components/browse/ToolPage'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
 import { EmptyState } from '@/components/common/EmptyState'
 import { Photo } from '@/components/common/Photo'
@@ -9,10 +10,32 @@ import { QAList } from '@/components/qa/QAList'
 import { CATEGORIES } from '@/constants/categories'
 import { getCategoryImage } from '@/constants/categoryImages'
 import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
+import { TOOLS } from '@/constants/tools'
+import { BeforeAfter, getComparison } from '@/features/before-after'
+import { COST_ITEMS, CostTable, getCostItems } from '@/features/cost-table'
 import { useQAStore } from '@/stores/qaStore'
 import type { Category, QAItem } from '@/types/qa'
 import type { SortBy } from '@/types/store'
 import { getItemsByCategory, sortByRecommended } from '@/utils/search'
+
+/** 공정의 비용 비교표와 전후 비교. 둘 다 없는 공정은 비운다 */
+function CategoryExtras({ categoryId }: { categoryId: string }) {
+  const comparison = getComparison(categoryId)
+  const hasCosts = getCostItems(COST_ITEMS, categoryId).length > 0
+  if (!comparison && !hasCosts) return null
+
+  return (
+    <div
+      className={clsx(
+        'mt-8 grid grid-cols-1 gap-8 md:mt-12 md:gap-12',
+        comparison && hasCosts && 'lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8',
+      )}
+    >
+      {hasCosts && <CostTable category={categoryId} />}
+      {comparison && <BeforeAfter comparison={comparison} />}
+    </div>
+  )
+}
 
 function CategoryView({ category, items }: { category: Category; items: QAItem[] }) {
   const { closeCategory, sortBy, setSortBy, setActiveTab } = useQAStore()
@@ -29,7 +52,7 @@ function CategoryView({ category, items }: { category: Category; items: QAItem[]
 
       <div className="flex items-end justify-between gap-3 mt-1 mb-4">
         <div>
-          <h2 className="text-[26px] font-bold leading-tight tracking-tight text-ink md:text-[34px]">{category.name}</h2>
+          <h2 className="type-page text-ink">{category.name}</h2>
           <p className="mt-1 text-[14px] text-ink-muted">{category.description}</p>
         </div>
         <select
@@ -53,6 +76,8 @@ function CategoryView({ category, items }: { category: Category; items: QAItem[]
           action={{ label: '질문 추가하기', onClick: () => setActiveTab('add') }}
         />
       )}
+
+      <CategoryExtras key={category.id} categoryId={category.id} />
     </div>
   )
 }
@@ -78,15 +103,26 @@ function CategoryTile({ category, count, wide }: { category: Category; count: nu
 }
 
 export function BrowsePage() {
-  const { userQuestions, category: selectedCategory } = useQAStore()
+  const { userQuestions, category: selectedCategory, tool } = useQAStore()
   const allItems = [...KNOWLEDGE_BASE, ...userQuestions]
   const category = CATEGORIES.find((c) => c.id === selectedCategory)
 
   if (category) return <CategoryView category={category} items={getItemsByCategory(allItems, category.id)} />
 
+  if (tool) return <ToolPage tool={tool} />
+
   return (
     <div className="px-4 pt-2 grid grid-cols-1 gap-6 md:px-6 md:gap-10">
-      <CostCalc />
+      <section>
+        <SectionTitle title="비용과 공사 준비" />
+        <ul className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+          {TOOLS.map((item) => (
+            <li key={item.id}>
+              <ToolCard tool={item} />
+            </li>
+          ))}
+        </ul>
+      </section>
       <section>
         <SectionTitle title="카테고리" />
         <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:gap-x-5 md:gap-y-7 lg:grid-cols-3">

@@ -7,7 +7,7 @@ export interface Guide {
   item: QAItem
 }
 
-/** 공정별 핵심 가이드에 거는 대표 질문 */
+/** 홈의 공정별 비용에 거는 대표 질문 */
 const GUIDE_QUESTIONS = [
   { label: '도배', id: 'dob-001' },
   { label: '욕실', id: 'bat-001' },

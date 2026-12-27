@@ -63,8 +63,7 @@ export function createNavigation({ resolve, current, apply }: NavigationHandlers
 
   /** 상위 화면으로 이동. 바로 앞 기록이 그 화면이면 뒤로 간다 */
   const up = (parent: Route) => {
-    const prev = entry()?.prev?.replace('?calc=1', '')
-    if (prev === toHash(parent)) window.history.back()
+    if (entry()?.prev === toHash(parent)) window.history.back()
     else replace(parent, 0)
   }
 

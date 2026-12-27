@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { Photo } from '@/components/common/Photo'
+import { SectionTitle } from '@/components/common/SectionTitle'
 import { INITIAL_POSITION, clampPosition, getBeforeClipPath } from './calc'
 import type { Comparison } from './data'
 
@@ -10,14 +11,13 @@ export function BeforeAfter({ comparison }: { comparison: Comparison }) {
 
   return (
     <section aria-labelledby={`${id}-title`} className="min-w-0">
-      <h3 id={`${id}-title`} className="type-h2 text-ink mb-2">
-        {title} 전후 비교
-      </h3>
+      <SectionTitle id={`${id}-title`} title={`${title} 전후 비교`} />
 
       <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-surface-alt">
-        <Photo image={after} />
+        {/* 사진 끝의 문틀이 빈 띠처럼 보이지 않게 두 장을 같은 비율로 키운다 */}
+        <Photo image={after} className="scale-110" />
         <div className="absolute inset-0" style={{ clipPath: getBeforeClipPath(position) }}>
-          <Photo image={before} />
+          <Photo image={before} className="scale-110" />
         </div>
         <div
           className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white"

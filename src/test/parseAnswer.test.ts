@@ -30,17 +30,17 @@ describe('parseAnswer', () => {
   })
 
   it('대표 비용은 조건과 함께 뽑고, 금액이 없으면 비운다', () => {
-    expect(answerOf('bat-001').cost?.value).toBe('200만–350만원')
+    expect(answerOf('bat-001').cost?.value).toBe('250만–600만원')
     expect(answerOf('win-001').cost).toEqual({
-      value: '400만–700만원',
-      condition: '25평 아파트 전체 샤시(약 8–10짝) 교체 시',
+      value: '800만–1,800만원',
+      condition: '30평대 아파트 전체 샤시 교체 시',
     })
-    expect(answerOf('flo-001').cost).toEqual({ value: '4만–8만원', condition: '강화마루 평당' })
+    expect(answerOf('flo-001').cost).toEqual({ value: '4만–9만원', condition: '강화마루 평당' })
     expect(answerOf('dem-001').cost).toBeNull()
   })
 
   it('카드 요약은 크게 보인 비용을 되풀이하지 않는다', () => {
-    expect(cardSummary(answerOf('kit-001'))).toBe('브랜드: 에넥스·한샘·리바트 중급 기준 150만–200만원.')
+    expect(cardSummary(answerOf('kit-001'))).toBe('부가세, 철거, 싱크볼, 후드, 수전은 별도일 수 있어요.')
     for (const { answer } of KNOWLEDGE_BASE) {
       const parsed = parseAnswer(answer)
       if (parsed.cost) expect(cardSummary(parsed)).not.toContain(parsed.cost.value)

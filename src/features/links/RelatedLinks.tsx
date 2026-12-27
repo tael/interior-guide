@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import clsx from 'clsx'
+import { SectionTitle } from '@/components/common/SectionTitle'
 import type { QAItem } from '@/types/qa'
 import { LinkCard } from './LinkCard'
 import { getLinkCards } from './links'
@@ -16,9 +17,7 @@ export function RelatedLinks({ item, className }: Props) {
 
   return (
     <section aria-labelledby={headingId} className={clsx('@container', className)}>
-      <h3 id={headingId} className="mb-2 text-sm font-semibold text-ink-soft">
-        관련 자료
-      </h3>
+      <SectionTitle id={headingId} title="관련 자료" />
       <ul className={clsx('grid gap-2', cards.length > 1 && '@2xl:grid-cols-2')}>
         {cards.map((link) => (
           <li key={link.url}>

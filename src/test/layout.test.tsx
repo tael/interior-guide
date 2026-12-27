@@ -35,8 +35,8 @@ it('상단과 하단 메뉴의 항목과 선택 표시가 같고, 상단에서 �
 })
 
 it.each([
-  { matches: false, titles: ['공정별 핵심 가이드', '카테고리', '추천 질문'] },
-  { matches: true, titles: ['카테고리', '추천 질문', '공정별 핵심 가이드'] },
+  { matches: false, titles: ['공정별 비용', '카테고리', '욕실 전후 비교', '추천 질문'] },
+  { matches: true, titles: ['카테고리', '추천 질문', '공정별 비용', '욕실 전후 비교'] },
 ])('홈 구역 순서 (넓은 화면 $matches)', ({ matches, titles }) => {
   vi.spyOn(window, 'matchMedia').mockReturnValue({
     matches,

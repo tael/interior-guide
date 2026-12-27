@@ -29,7 +29,7 @@ export function Checklist() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="@container" data-checklist-print>
-      <h2 id={`${id}-title`} className="type-h1 text-ink mb-3">
+      <h2 id={`${id}-title`} className="type-page text-ink mb-3">
         견적·계약·하자 점검 체크리스트
       </h2>
 

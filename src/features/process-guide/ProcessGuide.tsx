@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type MouseEvent } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { getRelatedQuestions } from './calc'
 import { PROCESS_STEPS } from './data'
@@ -16,12 +16,24 @@ function CheckGroup({ title, items }: { title: string; items: string[] }) {
   )
 }
 
-export function ProcessGuide() {
+interface Props {
+  /** 화면 안에서 질문을 연다. 없으면 링크 주소로 이동한다 */
+  onOpenQuestion?: (id: string) => void
+}
+
+export function ProcessGuide({ onOpenQuestion }: Props) {
   const id = useId()
+
+  const handleClick = (event: MouseEvent, questionId: string) => {
+    // 새 탭으로 여는 클릭은 브라우저에 맡긴다
+    if (!onOpenQuestion || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    onOpenQuestion(questionId)
+  }
 
   return (
     <section aria-labelledby={`${id}-title`} className="@container">
-      <h2 id={`${id}-title`} className="type-h1 text-ink mb-1">
+      <h2 id={`${id}-title`} className="type-page text-ink mb-1">
         공사 순서 가이드
       </h2>
       <p className="type-b1 text-ink-soft mb-4">
@@ -56,6 +68,7 @@ export function ProcessGuide() {
                   <li key={link.id}>
                     <a
                       href={link.href}
+                      onClick={(event) => handleClick(event, link.id)}
                       className="flex min-h-11 items-center justify-between gap-2 py-1 type-b1 text-primary"
                     >
                       <span className="min-w-0 break-keep">{link.question}</span>

@@ -1,3 +1,4 @@
+import type { ToolId } from '@/constants/tools'
 import type { QAItem, TabId } from './qa'
 
 export type SortBy = 'recommended' | 'default'
@@ -11,7 +12,7 @@ export interface QAStore {
   selectedItem: QAItem | null
   recentSearches: string[]
   category: string | null
-  calcOpen: boolean
+  tool: ToolId | null
   sortBy: SortBy
   /** 화면을 옮길 때마다 새 객체가 되어 스크롤 위치를 적용한다 */
   scroll: { y: number }
@@ -19,7 +20,8 @@ export interface QAStore {
   setActiveTab: (tab: TabId) => void
   openCategory: (category: string) => void
   closeCategory: () => void
-  setCalcOpen: (open: boolean) => void
+  openTool: (tool: ToolId) => void
+  closeTool: () => void
   setSortBy: (sortBy: SortBy) => void
   /** 입력 중인 검색어. 글자마다 기록을 쌓지 않는다 */
   typeSearch: (query: string) => void

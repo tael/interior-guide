@@ -82,7 +82,7 @@ export function CostCalculator() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="@container">
-      <h2 id={`${id}-title`} className="type-h1 text-ink mb-3">
+      <h2 id={`${id}-title`} className="type-page text-ink mb-3">
         공사 비용 계산기
       </h2>
 
