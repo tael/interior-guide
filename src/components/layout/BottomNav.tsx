@@ -17,7 +17,7 @@ export function BottomNav() {
   }
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-[#E5E8EB] z-50">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-line z-50">
       <div className="flex">
         {TABS.map(({ id, label, Icon }) => {
           const isActive = activeTab === id
@@ -27,13 +27,13 @@ export function BottomNav() {
               onClick={() => setActiveTab(id)}
               className={clsx(
                 'relative flex-1 flex flex-col items-center justify-center py-3 gap-0.5 transition-colors',
-                isActive ? 'text-[#00A35C] font-semibold' : 'text-[#8B95A1]',
+                isActive ? 'text-primary font-semibold' : 'text-ink-muted',
               )}
             >
               <span className="relative">
                 <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />
                 {badges[id] != null && (
-                  <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] bg-[#00A35C] text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5">
+                  <span className="absolute -top-1 -right-2 min-w-[14px] h-[14px] bg-primary text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5">
                     {badges[id]}
                   </span>
                 )}

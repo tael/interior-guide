@@ -4,8 +4,8 @@
   "description": "집수리·인테리어 Q&A 모바일 가이드",
   "start_url": "/interior-guide/",
   "display": "standalone",
-  "background_color": "#F5F5F5",
-  "theme_color": "#FF6B35",
+  "background_color": "#FAF5F2",
+  "theme_color": "#9A3412",
   "orientation": "portrait",
   "icons": [
     {

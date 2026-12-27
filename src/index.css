@@ -1,35 +1,21 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css');
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #9A3412;
+  --color-primary-strong: #7C2D12;
+  --color-primary-soft: #FBEAE0;
+  --color-ink: #292524;
+  --color-ink-soft: #57534E;
+  --color-ink-muted: #6B645E;
+  --color-ink-idle: #8A8078;
+  --color-line: #E7DED6;
+  --color-surface-alt: #F3ECE6;
+  --color-canvas: #FAF5F2;
+  --color-danger: #B91C1C;
+}
+
 @layer base {
-  :root {
-    /* Primary */
-    --primary: #00A35C;
-    --primary-hover: #008E50;
-    --primary-bg: #E6F5EC;
-
-    /* Grayscale (토스 스타일) */
-    --gray-900: #191F28;
-    --gray-800: #333D4B;
-    --gray-700: #4E5968;
-    --gray-600: #8B95A1;
-    --gray-500: #B0B8C1;
-    --gray-400: #C9CDD2;
-    --gray-300: #D1D6DB;
-    --gray-200: #E5E8EB;
-    --gray-100: #F2F4F6;
-    --gray-50:  #F7F8FA;
-
-    /* Surfaces */
-    --bg: #F7F8FA;
-    --bg-card: #FFFFFF;
-    --border: #E5E8EB;
-
-    /* Shadow */
-    --shadow-card: 0 1px 3px rgba(0,0,0,0.04);
-    --shadow-sticky: 0 4px 12px rgba(0,0,0,0.04);
-  }
-
   * {
     -webkit-tap-highlight-color: transparent;
     box-sizing: border-box;
@@ -40,14 +26,27 @@
     padding: 0;
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
       'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    background-color: #F7F8FA;
-    color: #191F28;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.015em;
   }
 
-  button, a {
-    -webkit-tap-highlight-color: transparent;
+  button:not(:disabled), a, select, [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   h1, h2, h3, h4, p {

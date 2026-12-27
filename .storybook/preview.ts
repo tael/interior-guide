@@ -13,7 +13,7 @@ const preview: Preview = {
     backgrounds: {
       default: 'app',
       values: [
-        { name: 'app', value: '#F5F5F5' },
+        { name: 'app', value: '#FAF5F2' },
         { name: 'white', value: '#FFFFFF' },
       ],
     },

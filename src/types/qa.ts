@@ -20,10 +20,8 @@ export interface QAItem {
 export interface Category {
   id: string
   name: string
-  icon: string
   iconName: string
   description: string
-  color: string
 }
 
 export type TabId = 'search' | 'browse' | 'add' | 'favorites'

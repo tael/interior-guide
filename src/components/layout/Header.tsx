@@ -16,12 +16,12 @@ export function Header() {
         <div className="flex items-center h-14 px-4 gap-3">
           <button
             onClick={() => setSelectedItem(null)}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-[#191F28]"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-alt text-ink"
             aria-label="뒤로가기"
           >
             <ChevronLeft size={24} strokeWidth={2} />
           </button>
-          <h1 className="text-[17px] font-bold tracking-tight text-[#191F28] truncate flex-1">상세 보기</h1>
+          <h1 className="text-[17px] font-bold tracking-tight text-ink truncate flex-1">상세 보기</h1>
         </div>
       </header>
     )
@@ -30,7 +30,7 @@ export function Header() {
   return (
     <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white z-40">
       <div className="flex items-center h-14 px-4">
-        <h1 className="text-[17px] font-bold tracking-tight text-[#191F28]">{TAB_TITLES[activeTab]}</h1>
+        <h1 className="text-[17px] font-bold tracking-tight text-ink">{TAB_TITLES[activeTab]}</h1>
       </div>
     </header>
   )

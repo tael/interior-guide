@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-gray-50 flex justify-center">
+      <div className="min-h-screen bg-canvas flex justify-center">
         <div className="w-full max-w-[430px] relative">
           <Header />
           <main className="pt-14 pb-20 min-h-screen">
