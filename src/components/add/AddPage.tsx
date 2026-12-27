@@ -48,7 +48,7 @@ export function AddPage() {
 
   if (submitted) {
     return (
-      <div className="px-4 py-14 text-center">
+      <div className="px-4 py-14 text-center md:px-0 md:max-w-[720px] md:mx-auto">
         <Check className="w-10 h-10 mx-auto mb-4 text-primary" aria-hidden="true" />
         <h2 className="type-h1 text-ink mb-1">질문을 추가했어요</h2>
         <p className="text-[14px] text-ink-muted mb-6">이 기기에 저장되고 검색 결과에도 나와요</p>
@@ -74,7 +74,7 @@ export function AddPage() {
   }
 
   return (
-    <div className="px-4 pt-2">
+    <div className="px-4 pt-2 md:px-0 md:max-w-[720px] md:mx-auto">
       <p className="mb-6 text-[16px] leading-relaxed text-ink-soft">
         직접 겪은 공사 비용이나 방법을 적어 두세요. 이 기기에만 저장되고 검색할 때 함께 나와요.
       </p>
@@ -84,7 +84,7 @@ export function AddPage() {
           <p id="add-category" className={LABEL}>
             카테고리 {required}
           </p>
-          <div role="group" aria-labelledby="add-category" className="grid grid-cols-2 gap-2">
+          <div role="group" aria-labelledby="add-category" className="grid grid-cols-2 gap-2 md:grid-cols-5">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}

@@ -70,13 +70,21 @@
     overflow: hidden;
   }
 
-  /* 떠 있는 버튼을 넓은 화면에서도 본문 칸(430px) 안쪽 16px 에 맞춘다 */
+  /* 모바일의 떠 있는 버튼을 본문 칸(430px) 안쪽 16px 에 맞춘다 */
   .right-column {
     right: max(16px, calc(50% - 199px));
   }
 
   .left-column {
     left: max(16px, calc(50% - 199px));
+  }
+
+  /* 넓은 화면은 오른쪽 아래. 자리가 있으면 본문 칸(1152px) 바깥에 둔다 */
+  @media (min-width: 48rem) {
+    .left-column {
+      left: auto;
+      right: max(24px, calc(50% - 620px));
+    }
   }
 
   .no-scrollbar {

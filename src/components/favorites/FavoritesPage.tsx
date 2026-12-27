@@ -33,7 +33,7 @@ export function FavoritesPage() {
   }
 
   return (
-    <div className="px-4 pt-2 grid grid-cols-1 gap-7">
+    <div className="px-4 pt-2 grid grid-cols-1 gap-7 md:px-6 md:gap-12">
       {userQuestions.length > 0 && (
         <section>
           <SectionTitle title={`내가 추가한 질문 ${userQuestions.length}개`} />
@@ -58,7 +58,7 @@ export function FavoritesPage() {
       <section className="border-t border-line pt-4">
         <h2 className="type-h2 text-ink">내 기록 옮기기</h2>
         <p className="mt-1 mb-3 text-[14px] text-ink-muted">저장한 질문과 추가한 질문을 파일로 주고받아요</p>
-        <div className="flex gap-2">
+        <div className="flex gap-2 md:max-w-[480px]">
           <button onClick={() => exportData(userQuestions, favorites, likesMap)} className={DATA_BUTTON}>
             <Download className="w-4 h-4" aria-hidden="true" /> 내보내기
           </button>

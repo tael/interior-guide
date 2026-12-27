@@ -65,8 +65,8 @@ export function CostCalc() {
       </button>
 
       {open && (
-        <div className="px-4 pb-4">
-          <div className="mb-4">
+        <div className="px-4 pb-4 md:grid md:grid-cols-2 md:gap-x-6">
+          <div className="mb-4 md:row-span-2 md:mb-0">
             <p className="text-[14px] font-semibold text-ink mb-2">공사 종류</p>
             <div className="grid grid-cols-3 gap-2">
               {WORK_TYPES.map((w) => (

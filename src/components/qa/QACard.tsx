@@ -13,12 +13,12 @@ interface Props {
   onOpen?: () => void
 }
 
-/** 목록 카드. 작은 사진 옆에 질문과 비용을 둔다 */
+/** 목록 카드. 작은 사진 옆에 질문과 비용을 둔다. 768px 부터는 사진을 위에 채운다 */
 export function QACard({ item, compact = false, onOpen }: Props) {
   const { summary, cost, searchQuery, isFavorite, image, category, toggleFavorite, open } = useQACard(item, onOpen)
 
   const summaryText = !compact && summary && (
-    <p className={clsx('text-[14px] leading-relaxed text-ink-soft line-clamp-2', cost ? 'mt-3' : 'mt-1')}>
+    <p className={clsx('text-[14px] leading-relaxed text-ink-soft line-clamp-2', cost ? 'mt-3 md:mt-2 md:mx-4' : 'mt-1')}>
       {highlight(summary, searchQuery)}
     </p>
   )
@@ -27,13 +27,13 @@ export function QACard({ item, compact = false, onOpen }: Props) {
     <article
       data-qa-id={item.id}
       onClick={open}
-      className="bg-white rounded-xl border border-line p-4 cursor-pointer active:bg-surface-alt transition-colors"
+      className="bg-white rounded-xl border border-line p-4 cursor-pointer active:bg-surface-alt transition-colors md:p-0 md:pb-4 md:overflow-hidden"
     >
-      <div className="flex gap-3">
-        <div className="w-[92px] h-[92px] shrink-0 rounded-lg overflow-hidden bg-surface-alt">
+      <div className="flex gap-3 md:flex-col">
+        <div className="w-[92px] h-[92px] shrink-0 rounded-lg overflow-hidden bg-surface-alt md:w-full md:h-40 md:rounded-none">
           <Photo image={image} decorative />
         </div>
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 md:flex-none md:px-4">
           <div className="flex items-center justify-between h-6 mb-1">
             <CategoryLabel category={category} isUserAdded={item.isUserAdded} />
             <FavoriteButton active={isFavorite} onToggle={toggleFavorite} className="-mr-3" />
