@@ -15,7 +15,10 @@ export default function App() {
   const { activeTab, selectedItem, scroll, startNavigation } = useQAStore()
 
   useEffect(() => startNavigation(), [startNavigation])
-  useLayoutEffect(() => window.scrollTo(0, scroll.y), [scroll])
+  // 최신 브라우저의 scrollTo 는 Promise 를 돌려주므로 effect 의 반환값으로 내보내지 않는다
+  useLayoutEffect(() => {
+    window.scrollTo(0, scroll.y)
+  }, [scroll])
 
   const renderPage = () => {
     if (selectedItem) return <QADetail />
@@ -36,8 +39,8 @@ export default function App() {
       <div className="min-h-screen bg-canvas flex justify-center">
         <div className="w-full max-w-[430px] relative">
           <Header />
-          <main className="pt-14 pb-20 min-h-screen">
-            <div key={activeTab + (selectedItem?.id ?? '')} className="py-4 fade-in">{renderPage()}</div>
+          <main className="pt-14 pb-40 min-h-screen">
+            <div key={activeTab + (selectedItem?.id ?? '')} className="fade-in">{renderPage()}</div>
           </main>
           <AddFab />
           <ScrollToTop />

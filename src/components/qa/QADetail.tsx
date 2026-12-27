@@ -1,35 +1,89 @@
-import { useQAStore } from '@/stores/qaStore'
-import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
-import { CATEGORY_IMAGES } from '@/constants/categoryImages'
-import { GeneratedImage } from '@/components/common/GeneratedImage'
 import clsx from 'clsx'
-import { ArrowRight, Bookmark, CirclePlay, ExternalLink, FileText, Lightbulb, Link2, Share2, ThumbsUp } from 'lucide-react'
+import { Bookmark, ChevronRight, CirclePlay, ExternalLink, FileText, Link2, Share2, ThumbsUp } from 'lucide-react'
+import { CategoryIcon } from '@/components/common/CategoryIcon'
+import { Photo } from '@/components/common/Photo'
+import { SectionTitle } from '@/components/common/SectionTitle'
+import { AnswerBody } from '@/components/qa/AnswerBody'
+import { CATEGORIES } from '@/constants/categories'
+import { getCategoryImage } from '@/constants/categoryImages'
+import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
+import { SITE_NAME } from '@/constants/site'
+import { useQAStore } from '@/stores/qaStore'
+import type { QAItem, RelatedLink } from '@/types/qa'
+import { parseAnswer } from '@/utils/parseAnswer'
+import { getItemsByCategory, sortByRecommended } from '@/utils/search'
+
+const RELATED_COUNT = 3
+
+const LINK_TYPES = {
+  youtube: { Icon: CirclePlay, label: '유튜브' },
+  blog: { Icon: FileText, label: '블로그' },
+  site: { Icon: Link2, label: '사이트' },
+}
+
+function LinkRow({ link }: { link: RelatedLink }) {
+  const { Icon, label } = LINK_TYPES[link.type] ?? LINK_TYPES.site
+  return (
+    <a
+      href={link.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-3 min-h-14 py-2 active:text-primary"
+    >
+      <Icon className="w-5 h-5 shrink-0 text-primary" aria-hidden="true" />
+      <span className="flex-1 min-w-0">
+        <span className="block text-[15px] font-medium truncate">{link.title}</span>
+        <span className="block text-[12px] text-ink-muted">{label}</span>
+      </span>
+      <ExternalLink className="w-4 h-4 shrink-0 text-ink-muted" aria-hidden="true" />
+    </a>
+  )
+}
+
+function RelatedRow({ item, onOpen }: { item: QAItem; onOpen: () => void }) {
+  const { cost } = parseAnswer(item.answer)
+  return (
+    <button onClick={onOpen} className="w-full flex items-center gap-3 min-h-14 py-2.5 text-left active:text-primary">
+      <span className="flex-1 min-w-0">
+        <span className="block text-[15px] font-medium break-keep">{item.question}</span>
+        {cost && <span className="block text-[14px] font-bold text-primary">{cost.value}</span>}
+      </span>
+      <ChevronRight className="w-5 h-5 shrink-0 text-ink-muted" aria-hidden="true" />
+    </button>
+  )
+}
 
 export function QADetail() {
-  const { selectedItem, favorites, toggleFavorite, deleteUserQuestion, setSelectedItem, search, likesMap, incrementLike, userQuestions } =
-    useQAStore()
+  const {
+    selectedItem: item,
+    favorites,
+    toggleFavorite,
+    deleteUserQuestion,
+    setSelectedItem,
+    search,
+    likesMap,
+    toggleHelpful,
+    userQuestions,
+  } = useQAStore()
 
-  if (!selectedItem) return null
+  if (!item) return null
 
-  const item = selectedItem
-  const image = CATEGORY_IMAGES[item.category]
+  const category = CATEGORIES.find((c) => c.id === item.category)
   const isFav = favorites.includes(item.id)
-  const totalLikes = item.likes + (likesMap[item.id] ?? 0)
+  const isHelpful = (likesMap[item.id] ?? 0) > 0
 
-  const allItems = [...KNOWLEDGE_BASE, ...userQuestions]
-  const relatedItems = allItems
-    .filter((i) => i.category === item.category && i.id !== item.id)
-    .sort((a, b) => b.likes - a.likes)
-    .slice(0, 3)
+  const relatedItems = sortByRecommended(
+    getItemsByCategory([...KNOWLEDGE_BASE, ...userQuestions], item.category).filter((i) => i.id !== item.id),
+  ).slice(0, RELATED_COUNT)
 
   const handleShare = async () => {
     const url = `https://tael.github.io/interior-guide/#share-${item.id}`
-    const text = `[집수리 가이드] ${item.question}`
+    const text = `[${SITE_NAME}] ${item.question}`
     if (navigator.share) {
       await navigator.share({ title: text, url })
     } else {
       await navigator.clipboard.writeText(`${text}\n${url}`)
-      alert('링크가 복사됐어요!')
+      alert('링크를 복사했어요')
     }
   }
 
@@ -40,130 +94,97 @@ export function QADetail() {
     }
   }
 
-  const linkIcon = (type: string) => {
-    const Icon = type === 'youtube' ? CirclePlay : type === 'blog' ? FileText : Link2
-    return <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
-  }
+  const actionClass = (active: boolean) =>
+    clsx(
+      'flex-1 min-h-12 flex items-center justify-center gap-1.5 rounded-xl border text-[14px] font-semibold',
+      active ? 'bg-primary-soft border-primary text-primary' : 'bg-white border-line text-ink-soft',
+    )
 
   return (
-    <div className="pb-6">
-      {image && <GeneratedImage image={image} className="mb-4" />}
-
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-[11px] text-ink-soft bg-surface-alt px-2.5 py-1 rounded font-medium">
-          {item.category}
-        </span>
-        {item.isFeatured && (
-          <span className="text-[11px] bg-surface-alt text-ink-soft px-2.5 py-1 rounded font-medium">
-            인기 질문
-          </span>
-        )}
-        {item.isUserAdded && (
-          <span className="text-[11px] bg-surface-alt text-ink-soft px-2.5 py-1 rounded font-medium">
-            내가 추가
-          </span>
-        )}
+    <div>
+      {/* 질문이 길면 사진도 길어져 글자가 어두운 막 안에 남는다 */}
+      <div className="relative min-h-[260px] flex items-end overflow-hidden bg-ink">
+        <Photo image={getCategoryImage(item.category)} loading="eager" className="absolute inset-0" />
+        <div className="absolute inset-0 photo-scrim" />
+        <div className="relative w-full px-4 pt-28 pb-4 text-white">
+          <p className="flex items-center gap-1.5 mb-1.5 text-[14px] font-semibold">
+            <CategoryIcon name={category?.iconName ?? ''} className="w-4 h-4" />
+            {category?.name ?? '기타'}
+            {item.isFeatured && <span className="ml-1 px-2 py-0.5 rounded bg-white text-primary text-[12px]">추천</span>}
+            {item.isUserAdded && (
+              <span className="ml-1 px-2 py-0.5 rounded bg-white text-primary text-[12px]">내 질문</span>
+            )}
+          </p>
+          <h2 className="text-[24px] font-bold leading-snug tracking-tight">{item.question}</h2>
+        </div>
       </div>
 
-      <h2 className="text-[20px] font-bold text-ink leading-tight tracking-tight mb-5">{item.question}</h2>
+      <div className="px-4 pt-4 grid grid-cols-1 gap-7">
+        <AnswerBody answer={item.answer} />
 
-      <div className="bg-white border border-line rounded-xl p-4 mb-6">
-        <div className="flex items-center gap-1.5 mb-2.5">
-          <div className="w-5 h-5 rounded-full bg-primary-soft flex items-center justify-center">
-            <Lightbulb className="w-3 h-3 text-primary" strokeWidth={2.5}/>
-          </div>
-          <span className="text-[13px] font-semibold text-primary">답변</span>
+        <div className="flex gap-2">
+          <button onClick={() => toggleHelpful(item.id)} aria-pressed={isHelpful} className={actionClass(isHelpful)}>
+            <ThumbsUp className={clsx('w-4 h-4', isHelpful && 'fill-primary')} aria-hidden="true" />
+            도움됐어요
+          </button>
+          <button onClick={() => toggleFavorite(item.id)} aria-pressed={isFav} className={actionClass(isFav)}>
+            <Bookmark className={clsx('w-4 h-4', isFav && 'fill-primary')} aria-hidden="true" />
+            {isFav ? '저장됨' : '저장'}
+          </button>
+          <button
+            onClick={handleShare}
+            aria-label="공유"
+            className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl border border-line bg-white text-ink-soft"
+          >
+            <Share2 className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
-        <p className="text-[14px] text-ink-soft leading-relaxed whitespace-pre-line">{item.answer}</p>
-      </div>
 
-      {item.relatedLinks.length > 0 && (
-        <div className="mb-5">
-          <h4 className="text-sm font-semibold text-ink-soft mb-2">관련 자료</h4>
-          <div className="flex flex-col gap-2">
-            {item.relatedLinks.map((link, i) => (
-              <a
-                key={i}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-white border border-line rounded-lg px-3 py-2.5 text-sm text-ink active:bg-primary-soft active:text-primary"
-              >
-                {linkIcon(link.type)}
-                <span className="flex-1 truncate">{link.title}</span>
-                <ExternalLink className="w-4 h-4 text-primary" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
+        {item.relatedLinks.length > 0 && (
+          <section>
+            <SectionTitle title="더 찾아보기" />
+            <div className="border-y border-line divide-y divide-line">
+              {item.relatedLinks.map((link, i) => (
+                <LinkRow key={i} link={link} />
+              ))}
+            </div>
+          </section>
+        )}
 
-      {item.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {item.tags.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => search(tag)}
-              className="text-[12px] bg-surface-alt text-ink-soft px-3 py-1.5 rounded-full font-medium active:bg-primary-soft active:text-primary"
-            >
-              #{tag}
-            </button>
-          ))}
-        </div>
-      )}
+        {relatedItems.length > 0 && (
+          <section>
+            <SectionTitle title="함께 보면 좋은 질문" />
+            <div className="border-y border-line divide-y divide-line">
+              {relatedItems.map((related) => (
+                <RelatedRow key={related.id} item={related} onOpen={() => setSelectedItem(related)} />
+              ))}
+            </div>
+          </section>
+        )}
 
-      {relatedItems.length > 0 && (
-        <div className="mb-5">
-          <h4 className="text-sm font-semibold text-ink-soft mb-2">같은 카테고리 질문</h4>
-          <div className="flex flex-col gap-2">
-            {relatedItems.map((related) => (
+        {item.tags.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
               <button
-                key={related.id}
-                onClick={() => setSelectedItem(related)}
-                className="text-left bg-canvas rounded-xl px-3 py-2.5 text-xs text-ink-soft active:bg-primary-soft active:text-primary transition-colors"
+                key={tag}
+                onClick={() => search(tag)}
+                className="min-h-11 px-4 rounded-full bg-surface-alt text-[14px] font-medium text-ink-soft active:bg-primary-soft active:text-primary"
               >
-                <ArrowRight className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />{related.question}
+                #{tag}
               </button>
             ))}
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="flex items-center gap-2 pt-4 border-t border-line">
-        <button
-          onClick={() => incrementLike(item.id)}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-surface-alt rounded-lg text-[13px] text-ink-soft font-medium active:bg-primary-soft active:text-primary"
-        >
-          <ThumbsUp className="w-4 h-4" strokeWidth={2}/>
-          <span>도움됐어요 {totalLikes}</span>
-        </button>
-        <button
-          onClick={() => toggleFavorite(item.id)}
-          className={clsx(
-            'flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-[13px] font-medium',
-            isFav ? 'bg-primary-soft text-primary' : 'bg-surface-alt text-ink-soft',
-          )}
-        >
-          <Bookmark className={clsx("w-4 h-4", isFav && "fill-primary")} strokeWidth={2}/>
-          <span>{isFav ? '저장됨' : '저장'}</span>
-        </button>
-        <button
-          onClick={handleShare}
-          aria-label="공유"
-          className="w-11 h-11 flex items-center justify-center bg-surface-alt rounded-lg text-ink-soft active:bg-line"
-        >
-          <Share2 className="w-4 h-4" strokeWidth={2}/>
-        </button>
+        {item.isUserAdded && (
+          <button
+            onClick={handleDelete}
+            className="w-full min-h-12 text-[14px] font-semibold text-danger border border-line rounded-xl bg-white"
+          >
+            이 질문 삭제
+          </button>
+        )}
       </div>
-
-      {item.isUserAdded && (
-        <button
-          onClick={handleDelete}
-          className="mt-4 w-full text-sm text-danger py-2 border border-line rounded-xl"
-        >
-          이 질문 삭제
-        </button>
-      )}
     </div>
   )
 }

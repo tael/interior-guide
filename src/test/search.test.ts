@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { searchItems, getFeaturedItems, getPopularItems } from '@/utils/search'
 import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
+import { SEARCH_EXAMPLES } from '@/constants/site'
 
 describe('searchItems', () => {
   it('질문 텍스트로 검색', () => {
@@ -17,6 +18,13 @@ describe('searchItems', () => {
   it('태그로도 검색됨', () => {
     const results = searchItems(KNOWLEDGE_BASE, '실크')
     expect(results.length).toBeGreaterThan(0)
+  })
+
+  it('검색창 예시 문구는 단어 일부만 맞아도 관련 순으로 나온다', () => {
+    expect(SEARCH_EXAMPLES).toEqual(['32평 도배', '욕실 올수리', '샤시 단열'])
+    const first = SEARCH_EXAMPLES.map((q) => searchItems(KNOWLEDGE_BASE, q)[0])
+    expect(first.map((item) => item?.category)).toEqual(['도배', '화장실', '샤시창호'])
+    expect(first[1].id).toBe('bat-001')
   })
 
   it('없는 내용은 빈 배열', () => {

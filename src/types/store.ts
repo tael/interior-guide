@@ -1,5 +1,7 @@
 import type { QAItem, TabId } from './qa'
 
+export type SortBy = 'recommended' | 'default'
+
 export interface QAStore {
   activeTab: TabId
   searchQuery: string
@@ -10,7 +12,7 @@ export interface QAStore {
   recentSearches: string[]
   category: string | null
   calcOpen: boolean
-  sortBy: 'likes' | 'default'
+  sortBy: SortBy
   /** 화면을 옮길 때마다 새 객체가 되어 스크롤 위치를 적용한다 */
   scroll: { y: number }
   startNavigation: () => () => void
@@ -18,7 +20,7 @@ export interface QAStore {
   openCategory: (category: string) => void
   closeCategory: () => void
   setCalcOpen: (open: boolean) => void
-  setSortBy: (sortBy: 'likes' | 'default') => void
+  setSortBy: (sortBy: SortBy) => void
   /** 입력 중인 검색어. 글자마다 기록을 쌓지 않는다 */
   typeSearch: (query: string) => void
   /** 최근 검색어, 태그처럼 한 번에 여는 검색 */
@@ -29,7 +31,8 @@ export interface QAStore {
   addUserQuestion: (item: Omit<QAItem, 'id' | 'likes' | 'isUserAdded' | 'createdAt'>) => void
   deleteUserQuestion: (id: string) => void
   setSelectedItem: (item: QAItem | null) => void
+  /** 이 기기에서 "도움됐어요" 를 켠 질문. 예전 저장 데이터처럼 1 이상이면 켜진 것이다 */
   likesMap: Record<string, number>
-  incrementLike: (id: string) => void
+  toggleHelpful: (id: string) => void
   importData: (userQuestions: QAItem[], favorites: string[], likesMap: Record<string, number>) => void
 }

@@ -1,7 +1,7 @@
 {
-  "name": "집수리 가이드",
-  "short_name": "집수리",
-  "description": "집수리·인테리어 Q&A 모바일 가이드",
+  "name": "집수리 노트",
+  "short_name": "집수리 노트",
+  "description": "견적 받기 전에, 공정별 현실 비용부터",
   "start_url": "/interior-guide/",
   "display": "standalone",
   "background_color": "#FAF5F2",

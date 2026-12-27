@@ -70,11 +70,46 @@
     overflow: hidden;
   }
 
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  /* 떠 있는 버튼을 넓은 화면에서도 본문 칸(430px) 안쪽 16px 에 맞춘다 */
+  .right-column {
+    right: max(16px, calc(50% - 199px));
+  }
+
+  .left-column {
+    left: max(16px, calc(50% - 199px));
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 입력칸 */
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background-color: white;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .field:focus {
+    border-color: var(--color-primary);
+  }
+
+  /* 사진 위 흰 글자의 대비 4.5:1 을 지키는 어두운 막 */
+  .photo-scrim {
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-ink) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 70%, transparent) 65%,
+      transparent 100%
+    );
   }
 
   .fade-in {
@@ -88,7 +123,7 @@
 
   /* 타이포 토큰 */
   .type-h1 { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
-  .type-h2 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .type-h2 { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
   .type-b1 { font-size: 14px; font-weight: 400; line-height: 1.5; }
   .type-c1 { font-size: 12px; font-weight: 500; line-height: 1.3; }
 }

@@ -11,6 +11,7 @@ export interface QAItem {
   answer: string
   tags: string[]
   relatedLinks: RelatedLink[]
+  /** 추천 정렬에만 쓰는 값. 이용자 반응이 아니므로 화면에 보이지 않는다 */
   likes: number
   isUserAdded?: boolean
   createdAt?: string

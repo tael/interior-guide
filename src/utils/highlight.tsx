@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react'
+import { toSearchTerms } from '@/utils/search'
 
 export function highlight(text: string, query: string): ReactNode {
-  if (!query.trim()) return text
-  const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
+  const terms = toSearchTerms(query)
+  if (terms.length === 0) return text
+  // 긴 단어부터 맞춘다
+  const escaped = terms
+    .sort((a, b) => b.length - a.length)
+    .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  const parts = text.split(new RegExp(`(${escaped.join('|')})`, 'gi'))
   // split with capture group → odd indices are the matched segments
   return parts.map((part, i) =>
     i % 2 === 1 ? (

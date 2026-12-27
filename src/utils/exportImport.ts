@@ -24,7 +24,7 @@ export function exportData(
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `집수리가이드_백업_${new Date().toLocaleDateString('ko-KR').replace(/\. /g, '-').replace('.', '')}.json`
+  a.download = `집수리노트_백업_${new Date().toLocaleDateString('ko-KR').replace(/\. /g, '-').replace('.', '')}.json`
   a.click()
   URL.revokeObjectURL(url)
 }
