@@ -1,5 +1,7 @@
 import { useQAStore } from '@/stores/qaStore'
 import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
+import { CATEGORY_IMAGES } from '@/constants/categoryImages'
+import { GeneratedImage } from '@/components/common/GeneratedImage'
 import clsx from 'clsx'
 import { ArrowRight, Bookmark, CirclePlay, ExternalLink, FileText, Lightbulb, Link2, Share2, ThumbsUp } from 'lucide-react'
 
@@ -16,6 +18,7 @@ export function QADetail() {
   if (!selectedItem) return null
 
   const item = selectedItem
+  const image = CATEGORY_IMAGES[item.category]
   const isFav = favorites.includes(item.id)
   const totalLikes = item.likes + (likesMap[item.id] ?? 0)
 
@@ -50,6 +53,8 @@ export function QADetail() {
 
   return (
     <div className="pb-6">
+      {image && <GeneratedImage image={image} className="mb-4" />}
+
       <div className="flex items-center gap-2 mb-4">
         <span className="text-[11px] text-ink-soft bg-surface-alt px-2.5 py-1 rounded font-medium">
           {item.category}

@@ -5,6 +5,8 @@ import { useQAStore } from '@/stores/qaStore'
 import { QACard } from '@/components/qa/QACard'
 import { CostCalc } from '@/components/browse/CostCalc'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
+import { GeneratedImage } from '@/components/common/GeneratedImage'
+import { CATEGORY_IMAGES } from '@/constants/categoryImages'
 import { ChevronLeft } from 'lucide-react'
 import { getItemsByCategory } from '@/utils/search'
 
@@ -21,6 +23,7 @@ export function BrowsePage() {
       ? [...rawItems].sort((a, b) => b.likes - a.likes)
       : rawItems
     const cat = CATEGORIES.find((c) => c.id === selectedCategory)
+    const image = CATEGORY_IMAGES[selectedCategory]
 
     return (
       <div className="px-4">
@@ -30,6 +33,8 @@ export function BrowsePage() {
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" /> 카테고리 목록
         </button>
+
+        {image && <GeneratedImage image={image} className="mb-4" />}
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
