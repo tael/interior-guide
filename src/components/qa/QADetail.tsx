@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import clsx from 'clsx'
 import { Bookmark, ChevronLeft, ChevronRight, Share2, ThumbsUp } from 'lucide-react'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
@@ -41,6 +42,16 @@ export function QADetail() {
     toggleHelpful,
     userQuestions,
   } = useQAStore()
+
+  const question = item?.question
+  useEffect(() => {
+    if (!question) return
+    const before = document.title
+    document.title = question
+    return () => {
+      document.title = before
+    }
+  }, [question])
 
   if (!item) return null
 
