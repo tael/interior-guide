@@ -1,0 +1,284 @@
+{
+  "items": [
+    {
+      "id": "wallpaper-paper",
+      "category": "도배",
+      "name": "합지 도배",
+      "unit": "만원/식",
+      "min": 61,
+      "max": 170,
+      "scope": "34평 아파트 전체 도배. 출처마다 천장, 철거, 밑작업 포함 여부가 다르다.",
+      "sources": [
+        {
+          "title": "평수별 도배 비용 총정리 (10평~50평, 2026년 기준) - glasswallet",
+          "url": "https://glasswallet.com/calculate/wallpaper-cost/cost-by-size/",
+          "publishedYear": 2026
+        },
+        {
+          "title": "벽지 도배 평당 가격, 2026년 기준 얼마일까? - housecontents",
+          "url": "https://housecontents.co.kr/entry/%EB%B2%BD%EC%A7%80-%EB%8F%84%EB%B0%B0-%ED%8F%89%EB%8B%B9-%EA%B0%80%EA%B2%A9-2026%EB%85%84-%EA%B8%B0%EC%A4%80-%EC%96%BC%EB%A7%88%EC%9D%BC%EA%B9%8C-%ED%95%A9%EC%A7%80%C2%B7%EC%8B%A4%ED%81%AC-%EB%B9%84%EC%9A%A9%EA%B3%BC-%ED%8F%89%EC%88%98%EB%B3%84-%EA%B2%AC%EC%A0%81-%EB%B9%84%EA%B5%90",
+          "publishedYear": 2026
+        },
+        {
+          "title": "도배 비용 — 합지 vs 실크 평형별 가격 - 얼마드나",
+          "url": "https://ulmadna.com/blog/wallpaper-cost",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "wallpaper-silk",
+      "category": "도배",
+      "name": "실크 도배",
+      "unit": "만원/식",
+      "min": 102,
+      "max": 290,
+      "scope": "34평 아파트 전체 도배. 출처마다 천장, 철거, 밑작업 포함 여부가 다르다.",
+      "sources": [
+        {
+          "title": "평수별 도배 비용 총정리 (10평~50평, 2026년 기준) - glasswallet",
+          "url": "https://glasswallet.com/calculate/wallpaper-cost/cost-by-size/",
+          "publishedYear": 2026
+        },
+        {
+          "title": "벽지 도배 평당 가격, 2026년 기준 얼마일까? - housecontents",
+          "url": "https://housecontents.co.kr/entry/%EB%B2%BD%EC%A7%80-%EB%8F%84%EB%B0%B0-%ED%8F%89%EB%8B%B9-%EA%B0%80%EA%B2%A9-2026%EB%85%84-%EA%B8%B0%EC%A4%80-%EC%96%BC%EB%A7%88%EC%9D%BC%EA%B9%8C-%ED%95%A9%EC%A7%80%C2%B7%EC%8B%A4%ED%81%AC-%EB%B9%84%EC%9A%A9%EA%B3%BC-%ED%8F%89%EC%88%98%EB%B3%84-%EA%B2%AC%EC%A0%81-%EB%B9%84%EA%B5%90",
+          "publishedYear": 2026
+        },
+        {
+          "title": "도배 비용 — 합지 vs 실크 평형별 가격 - 얼마드나",
+          "url": "https://ulmadna.com/blog/wallpaper-cost",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "floor-engineered",
+      "category": "바닥재",
+      "name": "강마루",
+      "unit": "만원/평",
+      "min": 8,
+      "max": 15,
+      "scope": "자재와 시공. 기존 바닥 철거와 패턴 시공 추가비는 별도.",
+      "sources": [
+        {
+          "title": "강마루 시공 비용 총정리 - 오늘의집",
+          "url": "https://ohou.se/advices/12343",
+          "publishedYear": null
+        },
+        {
+          "title": "장판 시공 비용 — 두께·등급별 단가표 (강마루·강화마루 비교) - 얼마드나",
+          "url": "https://ulmadna.com/blog/vinyl-flooring-cost",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "floor-laminate",
+      "category": "바닥재",
+      "name": "강화마루",
+      "unit": "만원/평",
+      "min": 4,
+      "max": 9,
+      "scope": "자재와 시공. 기존 바닥 철거는 별도.",
+      "sources": [
+        {
+          "title": "아파트 바닥재 비교 — 장판·마루·타일 - 용인119",
+          "url": "https://value119.com/blog/%EC%95%84%ED%8C%8C%ED%8A%B8-%EB%B0%94%EB%8B%A5%EC%9E%AC-%EB%B9%84%EA%B5%90-%EC%9E%A5%ED%8C%90%EB%A7%88%EB%A3%A8%ED%83%80%EC%9D%BC-%EC%96%B4%EB%96%A4-%EA%B1%B8-%EC%84%A0%ED%83%9D%ED%95%B4%EC%95%BC-%ED%95%A0%EA%B9%8C-%EC%9A%A9%EC%9D%B8119-33-33",
+          "publishedYear": null
+        },
+        {
+          "title": "장판 시공 비용 — 두께·등급별 단가표 (강마루·강화마루 비교) - 얼마드나",
+          "url": "https://ulmadna.com/blog/vinyl-flooring-cost",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "floor-vinyl",
+      "category": "바닥재",
+      "name": "장판",
+      "unit": "만원/평",
+      "min": 1.5,
+      "max": 10,
+      "scope": "자재와 시공. 두께 1.8T 보급형부터 5T까지. 기존 바닥 철거는 별도.",
+      "sources": [
+        {
+          "title": "아파트 바닥재 비교 — 장판·마루·타일 - 용인119",
+          "url": "https://value119.com/blog/%EC%95%84%ED%8C%8C%ED%8A%B8-%EB%B0%94%EB%8B%A5%EC%9E%AC-%EB%B9%84%EA%B5%90-%EC%9E%A5%ED%8C%90%EB%A7%88%EB%A3%A8%ED%83%80%EC%9D%BC-%EC%96%B4%EB%96%A4-%EA%B1%B8-%EC%84%A0%ED%83%9D%ED%95%B4%EC%95%BC-%ED%95%A0%EA%B9%8C-%EC%9A%A9%EC%9D%B8119-33-33",
+          "publishedYear": null
+        },
+        {
+          "title": "장판 시공 비용 — 두께·등급별 단가표 - 얼마드나",
+          "url": "https://ulmadna.com/blog/vinyl-flooring-cost",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "floor-tile",
+      "category": "바닥재",
+      "name": "타일 바닥",
+      "unit": "만원/평",
+      "min": 6,
+      "max": 25,
+      "scope": "자재와 시공. 기존 바닥 철거와 평탄화는 별도.",
+      "sources": [
+        {
+          "title": "아파트 바닥재 비교 — 장판·마루·타일 - 용인119",
+          "url": "https://value119.com/blog/%EC%95%84%ED%8C%8C%ED%8A%B8-%EB%B0%94%EB%8B%A5%EC%9E%AC-%EB%B9%84%EA%B5%90-%EC%9E%A5%ED%8C%90%EB%A7%88%EB%A3%A8%ED%83%80%EC%9D%BC-%EC%96%B4%EB%96%A4-%EA%B1%B8-%EC%84%A0%ED%83%9D%ED%95%B4%EC%95%BC-%ED%95%A0%EA%B9%8C-%EC%9A%A9%EC%9D%B8119-33-33",
+          "publishedYear": null
+        },
+        {
+          "title": "타일 헤베당 단가 — 인건비·부자재·폐기물 항목별 견적서 읽는 법 - 얼마드나",
+          "url": "https://ulmadna.com/blog/tile-estimate-per-sqm-labor-material-breakdown",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "bathroom-full",
+      "category": "화장실",
+      "name": "욕실 전체 수리",
+      "unit": "만원/식",
+      "min": 250,
+      "max": 600,
+      "scope": "욕실 1곳. 덧방 시공부터 전체 철거 후 재시공까지.",
+      "sources": [
+        {
+          "title": "30평 아파트 인테리어 비용 2026 — 공정별 시세 - lifedailykorea",
+          "url": "https://lifedailykorea.com/guides/30py-interior-cost-2026/",
+          "publishedYear": 2026
+        },
+        {
+          "title": "18평 아파트 인테리어 비용·시세 총정리 (2026) - devfoil",
+          "url": "https://m.devfoil.com/moon/content/apartment-interior-price-18.php",
+          "publishedYear": 2026
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "window-replacement",
+      "category": "샤시창호",
+      "name": "샤시 교체",
+      "unit": "만원/식",
+      "min": 800,
+      "max": 1800,
+      "scope": "30평대 아파트 전체 창호 교체. 브랜드, 유리 사양, 확장 여부에 따라 달라진다.",
+      "sources": [
+        {
+          "title": "아파트 샷시 교체 비용 — 24평·32평·34평 평형별 가격 - 얼마드나",
+          "url": "https://ulmadna.com/blog/window-replacement-cost",
+          "publishedYear": null
+        },
+        {
+          "title": "30평 샷시 교체 비용, 견적서에서 이렇게 확인 - goodservice",
+          "url": "https://goodservice.kr/631",
+          "publishedYear": null
+        },
+        {
+          "title": "30평 아파트 인테리어 비용 2026 — 공정별 시세 - lifedailykorea",
+          "url": "https://lifedailykorea.com/guides/30py-interior-cost-2026/",
+          "publishedYear": 2026
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "sink-replacement",
+      "category": "주방",
+      "name": "싱크대 교체",
+      "unit": "만원/식",
+      "min": 280,
+      "max": 710,
+      "scope": "30평대 아파트 주방가구 전체 교체. 부가세, 철거, 싱크볼, 후드, 수전은 별도일 수 있다.",
+      "sources": [
+        {
+          "title": "싱크대 교체 비용 2026 — 34평/84타입 등급별 단가표 - 얼마드나",
+          "url": "https://ulmadna.com/blog/sink-cabinet-full-replacement-cost",
+          "publishedYear": 2026
+        },
+        {
+          "title": "30평 아파트 인테리어 비용 2026 — 공정별 시세 - lifedailykorea",
+          "url": "https://lifedailykorea.com/guides/30py-interior-cost-2026/",
+          "publishedYear": 2026
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "lighting-replacement",
+      "category": "전기조명",
+      "name": "조명 교체",
+      "unit": "만원/식",
+      "min": 50,
+      "max": 150,
+      "scope": "30평대 아파트 전체 LED 등기구 교체. 간접조명과 전기 배선 공사는 별도.",
+      "sources": [
+        {
+          "title": "평형별 집 전체 LED 교체 비용 (2026 견적) - glasswallet",
+          "url": "https://glasswallet.com/calculate/led-lighting-cost/pyeong-total-cost/",
+          "publishedYear": 2026
+        },
+        {
+          "title": "조명 교체 비용 — LED·매입등·간접조명 단가 - 얼마드나",
+          "url": "https://ulmadna.com/blog/lighting-replacement-cost",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "interior-paint",
+      "category": "도장페인트",
+      "name": "실내 도장",
+      "unit": "만원/식",
+      "min": 23,
+      "max": 250,
+      "scope": "실내 벽 페인트 시공 1건. 부분 시공부터 30평 전체까지. 올퍼티 등 큰 밑작업은 별도.",
+      "sources": [
+        {
+          "title": "페인트 시공 가격 - 숨고",
+          "url": "https://soomgo.com/prices/%ED%8E%98%EC%9D%B8%ED%8A%B8-%EC%8B%9C%EA%B3%B5",
+          "publishedYear": null
+        },
+        {
+          "title": "아파트 벽·천장 도배 vs 페인트 비교 - 용인119",
+          "url": "https://value119.com/blog/%EC%95%84%ED%8C%8C%ED%8A%B8-%EB%B2%BD%EC%B2%9C%EC%9E%A5-%EB%8F%84%EB%B0%B0-vs-%ED%8E%98%EC%9D%B8%ED%8A%B8-%EB%B9%84%EA%B5%90-%EB%B9%84%EC%9A%A9%EC%88%98%EB%AA%85%EA%B3%B5%EA%B0%84%EB%B3%84-%EC%B6%94%EC%B2%9C-%EC%9A%A9%EC%9D%B8119-34-34",
+          "publishedYear": null
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "demolition",
+      "category": "철거구조",
+      "name": "철거",
+      "unit": "만원/식",
+      "min": 300,
+      "max": 800,
+      "scope": "30평 아파트 전체 철거와 폐기물 처리. 석면 처리는 별도.",
+      "sources": [
+        {
+          "title": "인테리어 철거 비용 2026년 평수별 견적서 - 우아한정리",
+          "url": "https://www.woowarhanclean.com/article/?bmode=view&idx=171290362",
+          "publishedYear": 2026
+        },
+        {
+          "title": "30평 아파트 인테리어 비용 2026 — 공정별 시세 - lifedailykorea",
+          "url": "https://lifedailykorea.com/guides/30py-interior-cost-2026/",
+          "publishedYear": 2026
+        }
+      ],
+      "checkedAt": "2026-12-27"
+    }
+  ],
+  "missing": ["베란다 방수"]
+}
