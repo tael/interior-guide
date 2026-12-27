@@ -1,3 +1,4 @@
+import { SectionTitle } from '@/components/common/SectionTitle'
 import { CATEGORIES } from '@/constants/categories'
 import { formatCostRange, getCostItems } from './calc'
 import { COST_ITEMS } from './data'
@@ -25,8 +26,12 @@ export function CostTable({ category }: CostTableProps) {
         role="table"
         className="block w-full text-left break-words @2xl:table @2xl:table-fixed @2xl:border-collapse @2xl:bg-white"
       >
-        <caption className="block type-h2 text-ink text-left mb-3 @2xl:table-caption">
-          {categoryName ? `${categoryName} 비용 비교` : '자재·공정 비용 비교'}
+        <caption className="block text-left mb-3 @2xl:table-caption">
+          {categoryName ? (
+            <SectionTitle title={`${categoryName} 비용 비교`} />
+          ) : (
+            <h2 className="type-page text-ink">자재·공정 비용 비교</h2>
+          )}
         </caption>
         <thead role="rowgroup" className="sr-only @2xl:not-sr-only @2xl:table-header-group">
           <tr role="row" className="@2xl:border-b @2xl:border-line">

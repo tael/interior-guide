@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Bookmark, ChevronLeft, ChevronRight, CirclePlay, ExternalLink, FileText, Link2, Share2, ThumbsUp } from 'lucide-react'
+import { Bookmark, ChevronLeft, ChevronRight, Share2, ThumbsUp } from 'lucide-react'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
 import { Photo } from '@/components/common/Photo'
 import { SectionTitle } from '@/components/common/SectionTitle'
@@ -8,37 +8,13 @@ import { CATEGORIES } from '@/constants/categories'
 import { getCategoryImage } from '@/constants/categoryImages'
 import { KNOWLEDGE_BASE } from '@/constants/knowledgeBase'
 import { SITE_NAME } from '@/constants/site'
+import { getLinkCards, RelatedLinks } from '@/features/links'
 import { useQAStore } from '@/stores/qaStore'
-import type { QAItem, RelatedLink } from '@/types/qa'
+import type { QAItem } from '@/types/qa'
 import { parseAnswer } from '@/utils/parseAnswer'
 import { getItemsByCategory, sortByRecommended } from '@/utils/search'
 
 const RELATED_COUNT = 3
-
-const LINK_TYPES = {
-  youtube: { Icon: CirclePlay, label: '유튜브' },
-  blog: { Icon: FileText, label: '블로그' },
-  site: { Icon: Link2, label: '사이트' },
-}
-
-function LinkRow({ link }: { link: RelatedLink }) {
-  const { Icon, label } = LINK_TYPES[link.type] ?? LINK_TYPES.site
-  return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex items-center gap-3 min-h-14 py-2 active:text-primary"
-    >
-      <Icon className="w-5 h-5 shrink-0 text-primary" aria-hidden="true" />
-      <span className="flex-1 min-w-0">
-        <span className="block text-[15px] font-medium truncate">{link.title}</span>
-        <span className="block text-[12px] text-ink-muted">{label}</span>
-      </span>
-      <ExternalLink className="w-4 h-4 shrink-0 text-ink-muted" aria-hidden="true" />
-    </a>
-  )
-}
 
 function RelatedRow({ item, onOpen }: { item: QAItem; onOpen: () => void }) {
   const { cost } = parseAnswer(item.answer)
@@ -69,6 +45,7 @@ export function QADetail() {
   if (!item) return null
 
   const category = CATEGORIES.find((c) => c.id === item.category)
+  const hasLinks = getLinkCards(item).length > 0
   const isFav = favorites.includes(item.id)
   const isHelpful = (likesMap[item.id] ?? 0) > 0
 
@@ -150,21 +127,12 @@ export function QADetail() {
           </div>
         </div>
 
-        {(item.relatedLinks.length > 0 || relatedItems.length > 0) && (
+        {(hasLinks || relatedItems.length > 0) && (
           <aside
             aria-label="관련 질문과 자료"
             className="grid grid-cols-1 content-start gap-7 lg:col-start-2 lg:row-start-1 lg:row-span-2"
           >
-            {item.relatedLinks.length > 0 && (
-              <section>
-                <SectionTitle title="더 찾아보기" />
-                <div className="border-y border-line divide-y divide-line">
-                  {item.relatedLinks.map((link, i) => (
-                    <LinkRow key={i} link={link} />
-                  ))}
-                </div>
-              </section>
-            )}
+            <RelatedLinks item={item} />
 
             {relatedItems.length > 0 && (
               <section>

@@ -12,7 +12,7 @@ import { FavoritesPage } from '@/components/favorites/FavoritesPage'
 import { QADetail } from '@/components/qa/QADetail'
 
 export default function App() {
-  const { activeTab, selectedItem, scroll, startNavigation } = useQAStore()
+  const { activeTab, selectedItem, tool, scroll, startNavigation } = useQAStore()
 
   useEffect(() => startNavigation(), [startNavigation])
   // 최신 브라우저의 scrollTo 는 Promise 를 돌려주므로 effect 의 반환값으로 내보내지 않는다
@@ -40,7 +40,7 @@ export default function App() {
         <div className="w-full max-w-[430px] relative md:max-w-6xl">
           <Header />
           <main className="pt-14 pb-40 min-h-screen md:pt-[72px] md:pb-24">
-            <div key={activeTab + (selectedItem?.id ?? '')} className="fade-in">{renderPage()}</div>
+            <div key={activeTab + (selectedItem?.id ?? tool ?? '')} className="fade-in">{renderPage()}</div>
           </main>
           <AddFab />
           <ScrollToTop />

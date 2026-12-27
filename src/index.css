@@ -129,7 +129,11 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* 타이포 토큰 */
+  /* 타이포 토큰. type-page 는 화면 제목 */
+  .type-page { font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; }
+  @media (min-width: 48rem) {
+    .type-page { font-size: 34px; }
+  }
   .type-h1 { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
   .type-h2 { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
   .type-b1 { font-size: 14px; font-weight: 400; line-height: 1.5; }

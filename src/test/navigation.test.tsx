@@ -104,11 +104,48 @@ describe('뒤로 가기', () => {
     expect(heading('카테고리')).not.toBeNull()
   })
 
-  it('계산기를 펼친 뒤 뒤로 가면 먼저 닫힌다', () => {
-    open('#/browse')
-    click(/계산기/)
+  it.each([
+    ['costs', '비용 비교표', '자재·공정 비용 비교'],
+    ['calculator', '비용 계산기', '공사 비용 계산기'],
+    ['checklist', '점검 체크리스트', '견적·계약·하자 점검 체크리스트'],
+    ['process', '공사 순서', '공사 순서 가이드'],
+  ])('#/tools/%s 로 바로 열고, 카드로 열면 뒤로 가기로 돌아온다', (id, card, title) => {
+    open(`#/tools/${id}`)
+    expect(heading(title)).not.toBeNull()
+    click('둘러보기 전체')
+    expect(window.location.hash).toBe('#/browse')
+
+    click(new RegExp(`^${card}`))
+    expect(window.location.hash).toBe(`#/tools/${id}`)
+    expect(heading(title)).not.toBeNull()
     back()
     expect(window.location.hash).toBe('#/browse')
-    expect(screen.queryByLabelText('면적 (평)')).toBeNull()
+    expect(heading(title)).toBeNull()
+  })
+
+  it('예전 계산기 주소도 계산기를 열고, 없는 도구 주소는 둘러보기를 연다', () => {
+    open('#/browse?calc=1')
+    expect(window.location.hash).toBe('#/tools/calculator')
+    cleanup()
+    open('#/tools/none')
+    expect(window.location.hash).toBe('#/browse')
+  })
+
+  it('공사 순서에서 연 질문은 뒤로 가면 공사 순서로 돌아온다', () => {
+    open('#/tools/process')
+    fireEvent.click(screen.getByRole('link', { name: '화장실 방수 시공을 꼭 해야 하나요?' }))
+    expect(window.location.hash).toBe('#/q/bat-002')
+    back()
+    expect(window.location.hash).toBe('#/tools/process')
+    expect(heading('공사 순서 가이드')).not.toBeNull()
+  })
+
+  it('카테고리 주소에 비용 비교표와 전후 비교가, 상세 주소에 관련 자료가 있다', () => {
+    open(`#/browse/${encodeURIComponent('바닥재')}`)
+    expect(screen.getByRole('table', { name: '바닥재 비용 비교' })).toBeInTheDocument()
+    expect(screen.getByRole('slider', { name: '바닥 전후 비교 슬라이더' })).toBeInTheDocument()
+    cleanup()
+    open('#/q/pai-001')
+    expect(heading('관련 자료')).not.toBeNull()
   })
 })

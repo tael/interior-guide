@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import clsx from 'clsx'
 import { CostLabel } from '@/components/common/CostLabel'
 import { RichText } from '@/components/qa/RichText'
 import { blocksAfterSummary, parseAnswer, splitLabel, type AnswerStep } from '@/utils/parseAnswer'
@@ -59,21 +60,26 @@ function StepCard({ step, number }: { step: AnswerStep; number: number }) {
 
 export function AnswerBody({ answer }: { answer: string }) {
   const parsed = useMemo(() => parseAnswer(answer), [answer])
-  const { summary, cost } = parsed
+  const { cost, blocks } = parsed
+  // 단계 제목을 모은 요약은 바로 아래 단계 카드와 같은 글이라 싣지 않는다
+  const [first] = blocks
+  const summary = first?.type === 'paragraph' && first.text.startsWith(parsed.summary) ? parsed.summary : ''
 
   return (
-    <div>
-      <section aria-label="핵심 요약" className="bg-primary-soft rounded-xl p-4">
-        {cost && (
-          <div className="pb-3 mb-3 border-b border-primary/20">
-            <p className="text-[14px] font-semibold text-ink-soft mb-0.5">대표 비용</p>
-            <CostLabel cost={cost} size="xl" clamp="none" />
-          </div>
-        )}
-        <p className="text-[17px] font-semibold leading-relaxed text-ink">{summary}</p>
-      </section>
+    <div className="grid grid-cols-1 gap-6">
+      {(cost || summary) && (
+        <section aria-label="핵심 요약" className="bg-primary-soft rounded-xl p-4">
+          {cost && (
+            <div className={clsx(summary && 'pb-3 mb-3 border-b border-primary/20')}>
+              <p className="text-[14px] font-semibold text-ink-soft mb-0.5">대표 비용</p>
+              <CostLabel cost={cost} size="xl" clamp="none" />
+            </div>
+          )}
+          {summary && <p className="text-[17px] font-semibold leading-relaxed text-ink">{summary}</p>}
+        </section>
+      )}
 
-      <div className="mt-6 grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {blocksAfterSummary(parsed).map((block, i) =>
           block.type === 'paragraph' ? (
             <Paragraph key={i} text={block.text} />
