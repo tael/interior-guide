@@ -1,0 +1,20 @@
+/* 체크리스트가 화면에 있을 때 인쇄하면 목록(과 그 상위 요소)만 남긴다 */
+@media print {
+  body:has([data-checklist-print])
+    :not(:has([data-checklist-print]), [data-checklist-print], [data-checklist-print] *) {
+    display: none !important;
+  }
+
+  body:has([data-checklist-print]),
+  body :has([data-checklist-print]) {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+    animation: none !important;
+  }
+}
