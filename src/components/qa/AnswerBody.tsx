@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import clsx from 'clsx'
 import { CostLabel } from '@/components/common/CostLabel'
 import { RichText } from '@/components/qa/RichText'
-import { blocksAfterSummary, parseAnswer, splitLabel, type AnswerStep } from '@/utils/parseAnswer'
+import { blocksAfterSummary, itemCost, parseAnswer,splitLabel, type AnswerStep } from '@/utils/parseAnswer'
 
 const STEP_TITLE = /^([^.]{1,40}?)(?:\s[—-]\s|:\s)([\s\S]+)$/
 
@@ -58,9 +58,10 @@ function StepCard({ step, number }: { step: AnswerStep; number: number }) {
   )
 }
 
-export function AnswerBody({ answer }: { answer: string }) {
+export function AnswerBody({ answer, costLabel }: { answer: string; costLabel?: string }) {
   const parsed = useMemo(() => parseAnswer(answer), [answer])
-  const { cost, blocks } = parsed
+  const { blocks } = parsed
+  const cost = itemCost({ costLabel }, parsed)
   // 단계 제목을 모은 요약은 바로 아래 단계 카드와 같은 글이라 싣지 않는다
   const [first] = blocks
   const summary = first?.type === 'paragraph' && first.text.startsWith(parsed.summary) ? parsed.summary : ''

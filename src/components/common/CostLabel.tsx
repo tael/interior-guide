@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import type { AnswerCost } from '@/utils/parseAnswer'
 
 const SIZES = {
+  sm: 'text-[14px]',
   md: 'text-[20px]',
   lg: 'text-[26px]',
   xl: 'text-[32px]',
