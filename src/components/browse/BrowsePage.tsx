@@ -19,7 +19,7 @@ function CategoryView({ category, items }: { category: Category; items: QAItem[]
   const sorted = sortBy === 'recommended' ? sortByRecommended(items) : items
 
   return (
-    <div className="px-4">
+    <div className="px-4 md:px-6">
       <button
         onClick={closeCategory}
         className="flex items-center gap-1 min-h-11 -ml-1 pr-3 text-[14px] font-medium text-ink-soft"
@@ -29,7 +29,7 @@ function CategoryView({ category, items }: { category: Category; items: QAItem[]
 
       <div className="flex items-end justify-between gap-3 mt-1 mb-4">
         <div>
-          <h2 className="text-[26px] font-bold leading-tight tracking-tight text-ink">{category.name}</h2>
+          <h2 className="text-[26px] font-bold leading-tight tracking-tight text-ink md:text-[34px]">{category.name}</h2>
           <p className="mt-1 text-[14px] text-ink-muted">{category.description}</p>
         </div>
         <select
@@ -64,7 +64,7 @@ function CategoryTile({ category, count, wide }: { category: Category; count: nu
       onClick={() => openCategory(category.id)}
       className={clsx('text-left active:opacity-80 transition-opacity', wide && 'col-span-2')}
     >
-      <span className={clsx('block w-full rounded-xl overflow-hidden bg-surface-alt', wide ? 'h-[168px]' : 'h-[112px]')}>
+      <span className={clsx('block w-full rounded-xl overflow-hidden bg-surface-alt', 'md:h-[200px]', wide ? 'h-[168px]' : 'h-[112px]')}>
         <Photo image={getCategoryImage(category.id)} decorative />
       </span>
       <span className="flex items-center gap-1.5 mt-2 text-[16px] font-bold text-ink">
@@ -85,11 +85,11 @@ export function BrowsePage() {
   if (category) return <CategoryView category={category} items={getItemsByCategory(allItems, category.id)} />
 
   return (
-    <div className="px-4 pt-2 grid grid-cols-1 gap-6">
+    <div className="px-4 pt-2 grid grid-cols-1 gap-6 md:px-6 md:gap-10">
       <CostCalc />
       <section>
         <SectionTitle title="카테고리" />
-        <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:gap-x-5 md:gap-y-7 lg:grid-cols-3">
           {CATEGORIES.map((cat, i) => (
             <CategoryTile
               key={cat.id}

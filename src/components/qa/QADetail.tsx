@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Bookmark, ChevronRight, CirclePlay, ExternalLink, FileText, Link2, Share2, ThumbsUp } from 'lucide-react'
+import { Bookmark, ChevronLeft, ChevronRight, CirclePlay, ExternalLink, FileText, Link2, Share2, ThumbsUp } from 'lucide-react'
 import { CategoryIcon } from '@/components/common/CategoryIcon'
 import { Photo } from '@/components/common/Photo'
 import { SectionTitle } from '@/components/common/SectionTitle'
@@ -101,12 +101,19 @@ export function QADetail() {
     )
 
   return (
-    <div>
+    <div className="md:px-6">
+      <button
+        onClick={() => setSelectedItem(null)}
+        className="hidden md:flex items-center gap-1 min-h-11 -ml-1 mb-1 pr-3 text-[14px] font-medium text-ink-soft"
+      >
+        <ChevronLeft className="w-5 h-5" aria-hidden="true" /> 이전 화면
+      </button>
+
       {/* 질문이 길면 사진도 길어져 글자가 어두운 막 안에 남는다 */}
-      <div className="relative min-h-[260px] flex items-end overflow-hidden bg-ink">
+      <div className="relative min-h-[260px] flex items-end overflow-hidden bg-ink md:min-h-[360px] md:rounded-2xl">
         <Photo image={getCategoryImage(item.category)} loading="eager" className="absolute inset-0" />
         <div className="absolute inset-0 photo-scrim" />
-        <div className="relative w-full px-4 pt-28 pb-4 text-white">
+        <div className="relative w-full px-4 pt-28 pb-4 text-white md:px-10 md:pt-40 md:pb-8">
           <p className="flex items-center gap-1.5 mb-1.5 text-[14px] font-semibold">
             <CategoryIcon name={category?.iconName ?? ''} className="w-4 h-4" />
             {category?.name ?? '기타'}
@@ -115,74 +122,88 @@ export function QADetail() {
               <span className="ml-1 px-2 py-0.5 rounded bg-white text-primary text-[12px]">내 질문</span>
             )}
           </p>
-          <h2 className="text-[24px] font-bold leading-snug tracking-tight">{item.question}</h2>
+          <h2 className="text-[24px] font-bold leading-snug tracking-tight md:text-[34px]">{item.question}</h2>
         </div>
       </div>
 
-      <div className="px-4 pt-4 grid grid-cols-1 gap-7">
-        <AnswerBody answer={item.answer} />
+      {/* 1024px 부터 본문 옆 열에 자료와 관련 질문을 둔다. 옆 열이 길어 남는 높이는 둘째 줄(1fr)이 받는다 */}
+      <div className="px-4 pt-4 grid grid-cols-1 gap-7 md:w-full md:max-w-[720px] md:mx-auto md:px-0 md:pt-8 lg:max-w-none lg:grid-cols-[minmax(0,720px)_minmax(280px,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+        <div className="grid grid-cols-1 gap-7">
+          <AnswerBody answer={item.answer} />
 
-        <div className="flex gap-2">
-          <button onClick={() => toggleHelpful(item.id)} aria-pressed={isHelpful} className={actionClass(isHelpful)}>
-            <ThumbsUp className={clsx('w-4 h-4', isHelpful && 'fill-primary')} aria-hidden="true" />
-            도움됐어요
-          </button>
-          <button onClick={() => toggleFavorite(item.id)} aria-pressed={isFav} className={actionClass(isFav)}>
-            <Bookmark className={clsx('w-4 h-4', isFav && 'fill-primary')} aria-hidden="true" />
-            {isFav ? '저장됨' : '저장'}
-          </button>
-          <button
-            onClick={handleShare}
-            aria-label="공유"
-            className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl border border-line bg-white text-ink-soft"
-          >
-            <Share2 className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex gap-2">
+            <button onClick={() => toggleHelpful(item.id)} aria-pressed={isHelpful} className={actionClass(isHelpful)}>
+              <ThumbsUp className={clsx('w-4 h-4', isHelpful && 'fill-primary')} aria-hidden="true" />
+              도움됐어요
+            </button>
+            <button onClick={() => toggleFavorite(item.id)} aria-pressed={isFav} className={actionClass(isFav)}>
+              <Bookmark className={clsx('w-4 h-4', isFav && 'fill-primary')} aria-hidden="true" />
+              {isFav ? '저장됨' : '저장'}
+            </button>
+            <button
+              onClick={handleShare}
+              aria-label="공유"
+              className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl border border-line bg-white text-ink-soft"
+            >
+              <Share2 className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        {item.relatedLinks.length > 0 && (
-          <section>
-            <SectionTitle title="더 찾아보기" />
-            <div className="border-y border-line divide-y divide-line">
-              {item.relatedLinks.map((link, i) => (
-                <LinkRow key={i} link={link} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {relatedItems.length > 0 && (
-          <section>
-            <SectionTitle title="함께 보면 좋은 질문" />
-            <div className="border-y border-line divide-y divide-line">
-              {relatedItems.map((related) => (
-                <RelatedRow key={related.id} item={related} onOpen={() => setSelectedItem(related)} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {item.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {item.tags.map((tag) => (
-              <button
-                key={tag}
-                onClick={() => search(tag)}
-                className="min-h-11 px-4 rounded-full bg-surface-alt text-[14px] font-medium text-ink-soft active:bg-primary-soft active:text-primary"
-              >
-                #{tag}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {item.isUserAdded && (
-          <button
-            onClick={handleDelete}
-            className="w-full min-h-12 text-[14px] font-semibold text-danger border border-line rounded-xl bg-white"
+        {(item.relatedLinks.length > 0 || relatedItems.length > 0) && (
+          <aside
+            aria-label="관련 질문과 자료"
+            className="grid grid-cols-1 content-start gap-7 lg:col-start-2 lg:row-start-1 lg:row-span-2"
           >
-            이 질문 삭제
-          </button>
+            {item.relatedLinks.length > 0 && (
+              <section>
+                <SectionTitle title="더 찾아보기" />
+                <div className="border-y border-line divide-y divide-line">
+                  {item.relatedLinks.map((link, i) => (
+                    <LinkRow key={i} link={link} />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {relatedItems.length > 0 && (
+              <section>
+                <SectionTitle title="함께 보면 좋은 질문" />
+                <div className="border-y border-line divide-y divide-line">
+                  {relatedItems.map((related) => (
+                    <RelatedRow key={related.id} item={related} onOpen={() => setSelectedItem(related)} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </aside>
+        )}
+
+        {(item.tags.length > 0 || item.isUserAdded) && (
+          <div className="grid grid-cols-1 content-start gap-7">
+            {item.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <button
+                    key={tag}
+                    onClick={() => search(tag)}
+                    className="min-h-11 px-4 rounded-full bg-surface-alt text-[14px] font-medium text-ink-soft active:bg-primary-soft active:text-primary"
+                  >
+                    #{tag}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {item.isUserAdded && (
+              <button
+                onClick={handleDelete}
+                className="w-full min-h-12 text-[14px] font-semibold text-danger border border-line rounded-xl bg-white"
+              >
+                이 질문 삭제
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>

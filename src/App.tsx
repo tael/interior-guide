@@ -37,9 +37,9 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-canvas flex justify-center">
-        <div className="w-full max-w-[430px] relative">
+        <div className="w-full max-w-[430px] relative md:max-w-6xl">
           <Header />
-          <main className="pt-14 pb-40 min-h-screen">
+          <main className="pt-14 pb-40 min-h-screen md:pt-[72px] md:pb-24">
             <div key={activeTab + (selectedItem?.id ?? '')} className="fade-in">{renderPage()}</div>
           </main>
           <AddFab />

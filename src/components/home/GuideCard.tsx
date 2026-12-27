@@ -13,11 +13,11 @@ export function GuideCard({ guide: { label, item } }: { guide: Guide }) {
       onClick={open}
       className="relative flex flex-col w-full h-full rounded-xl overflow-hidden bg-white border border-line text-left active:bg-surface-alt transition-colors"
     >
-      <span className="block w-full h-[116px] bg-surface-alt">
-        <Photo image={image} decorative loading="eager" />
+      <span className="relative block shrink-0 w-full h-[116px] bg-surface-alt md:h-44 lg:h-56">
+        <Photo image={image} decorative loading="eager" className="md:absolute md:inset-0 lg:object-[50%_85%]" />
       </span>
-      <span className="block p-3">
-        <span className="block mb-1 text-[15px] font-bold text-ink">{label}</span>
+      <span className="block p-3 md:p-4">
+        <span className="block mb-1 text-[15px] font-bold text-ink md:text-[16px]">{label}</span>
         {cost && <CostLabel cost={cost} clamp={2} />}
         <span className="sr-only">{item.question}</span>
       </span>
