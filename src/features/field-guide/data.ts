@@ -38,7 +38,7 @@ export const FIELD_STEPS: FieldStep[] = [
     safety: ['바닥판이 밀리면 넘어지므로 이음매를 모두 붙입니다', '소화전과 비상구는 덮지 않습니다'],
     defects: [{ problem: '테이프 자국과 벗겨진 도장', cause: '접착력이 강한 테이프를 마감면에 바로 붙임' }],
     check: ['엘리베이터 문과 버튼이 막히지 않는다', '이음매가 들뜨지 않았다', '공사 전 사진을 남겼다'],
-    questionIds: ['etc-015'],
+    questionIds: ['etc-002'],
   },
   {
     id: 'demolition',

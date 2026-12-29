@@ -103,7 +103,7 @@ function LayerFigure({ section }: { section: LayerSection }) {
   const offsets = section.layers.map((_, i) => section.layers.slice(0, i).reduce((sum, layer) => sum + layer.size, 0) * scale)
   return (
     <Figure title={section.title} note={section.note}>
-      <div className="grid items-center gap-4 sm:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="grid items-center gap-4 sm:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-1">
         <svg viewBox={`0 0 ${width} ${height}`} className="mx-auto block w-full max-w-[300px]" aria-hidden="true">
           {section.layers.map((layer, i) => {
             const at = offsets[i]
