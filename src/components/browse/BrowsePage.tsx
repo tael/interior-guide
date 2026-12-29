@@ -117,7 +117,7 @@ export function BrowsePage() {
         <SectionTitle title="비용과 공사 준비" />
         <ul className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
           {TOOLS.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} className="first:col-span-2 lg:first:col-span-4">
               <ToolCard tool={item} />
             </li>
           ))}

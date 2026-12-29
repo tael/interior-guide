@@ -4,11 +4,14 @@ import type { ToolId } from '@/constants/tools'
 import { Checklist } from '@/features/checklist'
 import { CostCalculator } from '@/features/cost-calculator'
 import { CostTable } from '@/features/cost-table'
+import { FieldGuide } from '@/features/field-guide'
 import { ProcessGuide } from '@/features/process-guide'
 import { useQAStore } from '@/stores/qaStore'
 
 function ToolContent({ tool }: { tool: ToolId }) {
   const setSelectedItem = useQAStore((s) => s.setSelectedItem)
+  const openTool = useQAStore((s) => s.openTool)
+  const openQuestion = (id: string) => setSelectedItem(KNOWLEDGE_BASE.find((item) => item.id === id) ?? null)
   switch (tool) {
     case 'costs':
       return <CostTable />
@@ -18,10 +21,10 @@ function ToolContent({ tool }: { tool: ToolId }) {
       return <Checklist />
     case 'process':
       return (
-        <ProcessGuide
-          onOpenQuestion={(id) => setSelectedItem(KNOWLEDGE_BASE.find((item) => item.id === id) ?? null)}
-        />
+        <ProcessGuide onOpenQuestion={openQuestion} />
       )
+    case 'field':
+      return <FieldGuide onOpenQuestion={openQuestion} onOpenTool={openTool} />
   }
 }
 
