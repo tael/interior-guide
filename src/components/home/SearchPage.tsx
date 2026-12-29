@@ -182,6 +182,21 @@ export function SearchPage() {
           <SearchBox />
         </div>
       </div>
+      {!searchQuery && (
+        <button
+          onClick={() => openTool('field')}
+          className="mt-4 flex w-full items-center gap-4 overflow-hidden rounded-xl border border-line bg-white pr-4 text-left"
+        >
+          <span className="block h-24 w-28 shrink-0 md:w-40">
+            <Photo image={{ file: 'process/carpentry.webp', alt: '' }} decorative />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block type-h1 text-ink">현장 시공 가이드</span>
+            <span className="block type-b1 text-ink-soft break-keep">공정 14단계를 사진과 도식으로 봅니다</span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        </button>
+      )}
       {searchQuery ? <SearchResults /> : <HomeSections />}
     </div>
   )

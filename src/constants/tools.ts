@@ -1,6 +1,6 @@
 import type { PhotoInfo } from '@/constants/categoryImages'
 
-export type ToolId = 'costs' | 'calculator' | 'checklist' | 'process'
+export type ToolId = 'costs' | 'calculator' | 'checklist' | 'process' | 'field'
 
 export interface Tool {
   /** 주소 #/tools/<id> 에 쓰는 값 */
@@ -11,6 +11,12 @@ export interface Tool {
 }
 
 export const TOOLS: Tool[] = [
+  {
+    id: 'field',
+    title: '현장 시공 가이드',
+    description: '공정별 사진과 도식, 맡는 일',
+    image: { file: 'process/carpentry.webp', alt: '각재로 짠 천장 틀에 석고보드를 반쯤 붙인 거실' },
+  },
   {
     id: 'costs',
     title: '비용 비교표',
