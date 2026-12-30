@@ -1,7 +1,7 @@
 {
   "name": "집수리 노트",
   "short_name": "집수리 노트",
-  "description": "견적 받기 전에, 공정별 현실 비용부터",
+  "description": "견적 받기 전에, 공정별 비용 확인",
   "start_url": "/interior-guide/",
   "display": "standalone",
   "background_color": "#FAF5F2",

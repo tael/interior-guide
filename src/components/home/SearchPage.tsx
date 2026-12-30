@@ -192,7 +192,7 @@ export function SearchPage() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block type-h1 text-ink">현장 시공 가이드</span>
-            <span className="block type-b1 text-ink-soft break-keep">공정 14단계를 사진과 도식으로 봅니다</span>
+            <span className="block type-b1 text-ink-soft break-keep">처음 현장에 나가는 분용, 공정 14단계</span>
           </span>
           <ChevronRight className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         </button>

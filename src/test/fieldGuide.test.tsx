@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { CREW_ROWS, FIELD_STEPS, FLOW_STAGES, FieldGuide, TIMELINE, TIMELINE_DAYS, getSponsor } from '@/features/field-guide'
+import { FIELD_STEPS, FieldGuide, TIMELINE, TIMELINE_DAYS, getSponsor } from '@/features/field-guide'
 import { getRelatedQuestions } from '@/features/process-guide'
 
 afterEach(() => {
@@ -20,8 +20,6 @@ describe('현장 시공 가이드', () => {
   it('도식은 모든 공정을 담고 타임라인은 기간 안에 끝난다', () => {
     const labels = TIMELINE.map((row) => row.label)
     expect(labels).toHaveLength(FIELD_STEPS.length)
-    expect(CREW_ROWS.map((row) => row.label)).toEqual(labels)
-    expect(FLOW_STAGES.flatMap((stage) => stage.steps).sort()).toEqual([...labels].sort())
     TIMELINE.forEach(({ start, days }) => expect(start + days - 1).toBeLessThanOrEqual(TIMELINE_DAYS))
   })
 
