@@ -14,7 +14,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'field',
     title: '현장 시공 가이드',
-    description: '공정별 사진과 도식, 맡는 일',
+    description: '공정별 작업, 도구, 안전 수칙',
     image: { file: 'process/carpentry.webp', alt: '각재로 짠 천장 틀에 석고보드를 반쯤 붙인 거실' },
   },
   {

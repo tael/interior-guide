@@ -6,7 +6,7 @@ import type { ToolId } from '@/constants/tools'
 import { getRelatedQuestions } from '@/features/process-guide'
 import { loadJSON, saveJSON } from '@/utils/storage'
 import { DAY_ROUTINE, FIELD_STEPS, FIELD_TERMS, FIRST_DAY, type FieldStep } from './data'
-import { CrewDiagram, DefectDiagram, FlowDiagram, LayerDiagrams, TimelineDiagram } from './diagrams'
+import { LayerDiagrams, TimelineDiagram } from './diagrams'
 import { getSponsor } from './sponsors'
 
 const KEY = 'field-checks'
@@ -71,7 +71,7 @@ function StepDetail({ step, index, onOpenQuestion }: { step: FieldStep; index: n
           </ol>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
-          <List title="처음에 맡는 일" items={step.helper} />
+          <List title="초보가 맡는 일" items={step.helper} />
           <List title="도구와 자재" items={step.tools} />
           <List title="안전 수칙" items={step.safety} />
         </div>
@@ -86,7 +86,7 @@ function StepDetail({ step, index, onOpenQuestion }: { step: FieldStep; index: n
           </ul>
         </div>
         <fieldset className="min-w-0">
-          <legend className="type-h2 text-ink">다음 공정에 넘기기 전 확인</legend>
+          <legend className="type-h2 text-ink">끝내기 전 확인</legend>
           {step.check.map((item) => {
             const key = `${step.id}:${item}`
             return (
@@ -130,17 +130,12 @@ export function FieldGuide({ onOpenQuestion, onOpenTool }: Props) {
     <div className="grid grid-cols-1 gap-8 md:gap-12">
       <header>
         <h2 className="type-page text-ink">현장 시공 가이드</h2>
-        <p className="mt-1 type-b1 text-ink-soft">현장에 처음 들어가는 사람을 위해 공정 순서와 맡는 일, 확인할 곳을 정리했습니다.</p>
+        <p className="mt-1 type-b1 text-ink-soft">처음 현장에 나가는 분이 볼 공정별 작업과 안전 수칙</p>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        <TimelineDiagram />
-        <FlowDiagram />
-      </div>
-
       <section>
-        <SectionTitle title="공정별 시공 안내" />
-        <p className="mb-3 type-b1 text-ink-muted">인원과 기간은 30평대 전체 공사의 어림값이며 현장마다 다릅니다.</p>
+        <SectionTitle title="공정 14단계" />
+        <p className="mb-3 type-b1 text-ink-muted">인원과 기간은 30평대 전체 공사 기준 어림값</p>
         <div role="group" aria-label="공정 선택" className="mb-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
           {FIELD_STEPS.map((step, i) => (
             <button
@@ -156,22 +151,20 @@ export function FieldGuide({ onOpenQuestion, onOpenTool }: Props) {
         <StepDetail step={FIELD_STEPS[index]} index={index} onOpenQuestion={onOpenQuestion} />
       </section>
 
-      <CrewDiagram />
+      <TimelineDiagram />
 
       <section>
-        <SectionTitle title="마감 안쪽의 층 구조" />
+        <SectionTitle title="바닥과 벽 단면" />
         <LayerDiagrams />
       </section>
 
-      <DefectDiagram />
-
       <section>
-        <SectionTitle title="현장의 하루" />
-        <ol className="grid gap-3 md:grid-cols-3">
+        <SectionTitle title="하루 일과" />
+        <ol className="grid gap-x-8 md:grid-cols-2">
           {DAY_ROUTINE.map(({ time, title, body }) => (
-            <li key={time} className="rounded-xl border border-line border-l-4 border-l-primary bg-white p-4">
-              <b className="type-h2 text-primary">{time} {title}</b>
-              <p className="mt-1 type-b1 text-ink-soft">{body}</p>
+            <li key={time} className="grid grid-cols-[56px_minmax(0,1fr)] gap-2 border-b border-line py-2 type-b1">
+              <span className="text-ink-muted">{time}</span>
+              <span className="text-ink-soft break-keep"><b className="text-ink">{title}</b><br />{body}</span>
             </li>
           ))}
         </ol>
