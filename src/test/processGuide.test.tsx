@@ -20,10 +20,12 @@ describe('공사 순서 가이드', () => {
     expect(screen.getByRole('link', { name: '화장실 방수 시공을 꼭 해야 하나요?' })).toHaveAttribute('href', '#/q/bat-002')
   })
 
-  it('단계마다 서로 다른 공정 사진을 보여준다', () => {
+  it('단계마다 서로 다른 공정 사진을 보여주고, 두 작업을 묶은 단계는 2장을 보여준다', () => {
     render(<ProcessGuide />)
     const files = screen.getAllByRole('img').map((img) => img.getAttribute('src'))
-    expect(files).toHaveLength(PROCESS_STEPS.length)
-    expect(new Set(files).size).toBe(PROCESS_STEPS.length)
+    expect(files).toHaveLength(PROCESS_STEPS.flatMap((step) => step.photos).length)
+    expect(new Set(files).size).toBe(files.length)
+    const pairs = PROCESS_STEPS.filter((step) => step.photos.length === 2).map((step) => step.id)
+    expect(pairs).toEqual(['piping', 'wall'])
   })
 })

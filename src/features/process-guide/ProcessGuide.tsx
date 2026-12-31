@@ -1,4 +1,5 @@
 import { useId, type MouseEvent } from 'react'
+import clsx from 'clsx'
 import { ChevronRight } from 'lucide-react'
 import { Photo } from '@/components/common/Photo'
 import { getRelatedQuestions } from './calc'
@@ -44,8 +45,12 @@ export function ProcessGuide({ onOpenQuestion }: Props) {
       <ol className="flex flex-col gap-3">
         {PROCESS_STEPS.map((step, index) => (
           <li key={step.id} className="overflow-hidden rounded-xl border border-line bg-white @2xl:grid @2xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div className="relative aspect-[3/2] bg-surface-alt @2xl:aspect-auto">
-              <Photo image={step.photo} loading={index < 2 ? 'eager' : 'lazy'} className="absolute inset-0" />
+            <div className="flex aspect-[3/2] gap-0.5 @2xl:aspect-auto">
+              {step.photos.map((photo) => (
+                <div key={photo.file} className="relative min-w-0 flex-1 bg-surface-alt">
+                  <Photo image={photo} loading={index < 2 ? 'eager' : 'lazy'} className={clsx('absolute inset-0', photo.position)} />
+                </div>
+              ))}
             </div>
             <div className="min-w-0 p-4">
               <h3 className="flex items-center gap-3 type-h2 text-ink mb-3">
