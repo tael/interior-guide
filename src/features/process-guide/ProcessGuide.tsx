@@ -1,5 +1,6 @@
 import { useId, type MouseEvent } from 'react'
 import { ChevronRight } from 'lucide-react'
+import { Photo } from '@/components/common/Photo'
 import { getRelatedQuestions } from './calc'
 import { PROCESS_STEPS } from './data'
 
@@ -42,42 +43,47 @@ export function ProcessGuide({ onOpenQuestion }: Props) {
 
       <ol className="flex flex-col gap-3">
         {PROCESS_STEPS.map((step, index) => (
-          <li key={step.id} className="rounded-xl border border-line bg-white p-4">
-            <h3 className="flex items-center gap-3 type-h2 text-ink mb-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft type-c1 text-primary">
-                {index + 1}
-              </span>
-              {step.title}
-            </h3>
-
-            <div className="grid gap-3 @2xl:grid-cols-3">
-              <div className="min-w-0">
-                <h4 className="type-c1 text-ink-muted mb-1">하는 일</h4>
-                <p className="type-b1 text-ink">{step.work}</p>
-              </div>
-              <CheckGroup title="먼저 정할 것" items={step.decide} />
-              <CheckGroup
-                title={index === PROCESS_STEPS.length - 1 ? '입주 전에 확인할 것' : '다음 공정 전에 확인할 것'}
-                items={step.check}
-              />
+          <li key={step.id} className="overflow-hidden rounded-xl border border-line bg-white @2xl:grid @2xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <div className="relative aspect-[3/2] bg-surface-alt @2xl:aspect-auto">
+              <Photo image={step.photo} loading={index < 2 ? 'eager' : 'lazy'} className="absolute inset-0" />
             </div>
+            <div className="min-w-0 p-4">
+              <h3 className="flex items-center gap-3 type-h2 text-ink mb-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft type-c1 text-primary">
+                  {index + 1}
+                </span>
+                {step.title}
+              </h3>
 
-            <nav aria-label={`${step.title} 관련 질문`} className="mt-3 border-t border-line pt-2">
-              <ul className="grid @2xl:grid-cols-2 @2xl:gap-x-4">
-                {getRelatedQuestions(step.questionIds).map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={link.href}
-                      onClick={(event) => handleClick(event, link.id)}
-                      className="flex min-h-11 items-center justify-between gap-2 py-1 type-b1 text-primary"
-                    >
-                      <span className="min-w-0 break-keep">{link.question}</span>
-                      <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+              <div className="grid gap-3 @2xl:grid-cols-3">
+                <div className="min-w-0">
+                  <h4 className="type-c1 text-ink-muted mb-1">하는 일</h4>
+                  <p className="type-b1 text-ink">{step.work}</p>
+                </div>
+                <CheckGroup title="먼저 정할 것" items={step.decide} />
+                <CheckGroup
+                  title={index === PROCESS_STEPS.length - 1 ? '입주 전에 확인할 것' : '다음 공정 전에 확인할 것'}
+                  items={step.check}
+                />
+              </div>
+
+              <nav aria-label={`${step.title} 관련 질문`} className="mt-3 border-t border-line pt-2">
+                <ul className="grid @2xl:grid-cols-2 @2xl:gap-x-4">
+                  {getRelatedQuestions(step.questionIds).map((link) => (
+                    <li key={link.id}>
+                      <a
+                        href={link.href}
+                        onClick={(event) => handleClick(event, link.id)}
+                        className="flex min-h-11 items-center justify-between gap-2 py-1 type-b1 text-primary"
+                      >
+                        <span className="min-w-0 break-keep">{link.question}</span>
+                        <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
           </li>
         ))}
       </ol>
